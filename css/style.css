@@ -158,15 +158,15 @@ a { color: inherit; }
 .product-stage.light .tag { background: rgba(0, 0, 0, 0.08); color: #222; }
 .price { font: 600 2rem/1 var(--label); margin: 1.4rem 0; }
 .opt-label { font: 600 0.8rem/1 var(--label); letter-spacing: 0.24em; text-transform: uppercase; color: var(--gris); margin: 1.6rem 0 0.8rem; }
-#variants, #sizes { display: flex; flex-wrap: wrap; gap: 10px; }
-#variants button, #sizes button {
+#coloris, #tshirts, #sizes { display: flex; flex-wrap: wrap; gap: 10px; }
+#coloris button, #tshirts button, #sizes button {
   min-height: 48px; padding: 0 18px; border-radius: 999px; cursor: pointer;
   font: 500 0.95rem/1 var(--body); color: var(--sable);
   background: transparent; border: 1.5px solid rgba(244, 241, 236, 0.25);
   display: inline-flex; align-items: center; gap: 10px;
 }
 #sizes button { min-width: 56px; justify-content: center; font-family: var(--label); font-weight: 600; }
-#variants button[aria-pressed="true"], #sizes button[aria-pressed="true"] { border-color: var(--mangue); background: rgba(255, 154, 31, 0.1); }
+#coloris button[aria-pressed="true"], #tshirts button[aria-pressed="true"], #sizes button[aria-pressed="true"] { border-color: var(--mangue); background: rgba(255, 154, 31, 0.1); }
 .swatch > span:first-child { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); }
 .details { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 .details li { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: #d7d2ca; }
@@ -315,7 +315,7 @@ label.opt-label { display: block; }
 /* ---------- Page édition : carrousel des t-shirts ---------- */
 .product-stage:has(.carousel) { padding: 0; border: 0; background: none; display: block; }
 .product-stage .carousel .tag { z-index: 2; background: rgba(0, 0, 0, 0.82); color: var(--sable); }
-#variants button { font-size: 0.9rem; }
+#coloris button, #tshirts button { font-size: 0.9rem; }
 
 /* ---------- Compteur de prix ---------- */
 .rd { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: bottom; }
@@ -391,7 +391,7 @@ form.sent .form-msg { font-size: 1.05rem; }
 .launch { display: inline-block; margin: 0.2rem 0 0.4rem; padding: 8px 14px; border-radius: 999px; font: 500 0.92rem/1.3 var(--body); color: var(--sable); background: rgba(255, 154, 31, 0.12); border: 1px solid rgba(255, 154, 31, 0.45); }
 .launch[hidden] { display: none; }
 .launch b { color: var(--mangue); font-weight: 600; }
-#variants em { font-style: normal; }
+#coloris em { font-style: normal; }
 
 /* ---------- Panier : icône dans l'en-tête ---------- */
 .head-actions { display: flex; align-items: center; gap: 6px; }
@@ -507,3 +507,69 @@ main { position: relative; isolation: isolate; }
 .hib { filter: none; width: calc(clamp(170px, 24vw, 360px) * var(--s, 1) * 1.37); will-change: transform; }
 .hib-l { left: calc(clamp(170px, 24vw, 360px) * var(--s, 1) * -0.55); }
 .hib-r { right: calc(clamp(170px, 24vw, 360px) * var(--s, 1) * -0.55); }
+
+/* ---------- Boutique : coloris + t-shirt ---------- */
+.opt-detail { color: var(--gris); letter-spacing: 0.08em; text-transform: none; font-family: var(--body); font-weight: 400; }
+#tshirts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Page Sondage ---------- */
+.vote { padding-bottom: 120px; }
+.vote-form { display: grid; gap: 18px; }
+.vote-form[hidden] { display: none; }
+.vote-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.vote-bar .opt-label { margin: 0; }
+.vote-toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--gris); font: 500 0.85rem/1 var(--body); }
+.vote-toggle button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(244, 241, 236, 0.25); background: none; color: var(--sable); font: 600 0.8rem/1 var(--label); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.vote-toggle button[aria-pressed="true"] { border-color: var(--mangue); background: rgba(255, 154, 31, 0.12); }
+.vote-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 18px; }
+.vote-card { display: grid; gap: 6px; padding: 10px 10px 16px; border-radius: 18px; border: 2px solid rgba(255, 255, 255, 0.1); background: #0b0b0b; color: var(--sable); text-align: center; cursor: pointer; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.vote-card img { width: 100%; height: auto; border-radius: 10px; display: block; }
+.vote-card:hover { transform: translateY(-3px); border-color: rgba(255, 154, 31, 0.5); }
+.vote-card[aria-checked="true"] { border-color: var(--mangue); box-shadow: 0 0 0 4px rgba(255, 154, 31, 0.18), 0 14px 40px rgba(242, 72, 74, 0.25); }
+.vc-nom { font: 400 1.6rem/1 var(--gothic); margin-top: 6px; }
+.vc-detail { font: 400 0.82rem/1.35 var(--body); color: var(--gris); }
+.vote-tee { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.vote-tee label { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(244, 241, 236, 0.25); cursor: pointer; font: 500 0.95rem/1 var(--body); }
+.vote-tee label:has(input:checked) { border-color: var(--mangue); background: rgba(255, 154, 31, 0.1); }
+.vote-tee input { accent-color: #ff9a1f; }
+.vote-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 640px; margin-bottom: 8px; }
+.vote-contact label { font: 600 0.75rem/1 var(--label); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gris); display: grid; gap: 8px; }
+.vote-contact input { font: 400 1rem/1.4 var(--body); color: var(--sable); background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(244, 241, 236, 0.2); border-radius: 12px; padding: 12px 14px; text-transform: none; letter-spacing: 0; }
+.vote-form .btn { justify-self: start; }
+.vote .form-msg { margin: 0; color: var(--mangue); font: 500 0.95rem/1.5 var(--body); }
+.vote-results { max-width: 720px; margin: 0 auto; display: grid; gap: 18px; text-align: center; }
+.vote-results[hidden] { display: none; }
+.vote-results-intro { font: 500 1.1rem/1.5 var(--body); margin: 0; }
+#vote-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; text-align: left; }
+#vote-bars li { display: grid; grid-template-columns: 120px 1fr 56px; align-items: center; gap: 14px; }
+.vb-nom { font: 400 1.4rem/1 var(--gothic); }
+.vb-bar { height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.vb-fill { display: block; height: 100%; width: var(--p); border-radius: inherit; animation: vbgrow 1.2s cubic-bezier(.2,.8,.2,1); }
+@keyframes vbgrow { from { width: 0; } }
+.vb-sunrise { background: linear-gradient(90deg, #e5175f, #ff9a1f); }
+.vb-ocean { background: linear-gradient(90deg, #1f4fe0, #4fd6f5); }
+.vb-mangrove { background: linear-gradient(90deg, #0b6e4f, #7fe3c4); }
+.vb-sable { background: linear-gradient(90deg, #8a5a10, #f1dcac); }
+.vb-classic { background: linear-gradient(90deg, #f4f1ec, #8f8a83); }
+.vb-pct { font: 600 1rem/1 var(--label); text-align: right; }
+.vote-total { color: var(--gris); margin: 0; }
+.vote-results .btn { justify-self: center; }
+@media (max-width: 900px) { .vote-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) {
+  .vote-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .vote-contact { grid-template-columns: 1fr; }
+  #vote-bars li { grid-template-columns: 90px 1fr 48px; }
+}
+
+/* ---------- Bandeau « Sondage ouvert » (accueil) ---------- */
+.vote-banner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 18px; padding: 16px 20px; background: #0b0b0b; border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: var(--sable); text-decoration: none; font: 400 0.98rem/1.4 var(--body); text-align: center; transition: background 0.2s; }
+.vote-banner:hover { background: #141414; }
+.vote-banner b { color: var(--mangue); font-weight: 600; }
+.vb-cta { font: 600 0.8rem/1 var(--label); letter-spacing: 0.18em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; background: var(--heat); color: #000; }
+.vb-dots { display: inline-flex; gap: 4px; }
+.vb-dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.vb-dots .d1 { background: linear-gradient(135deg, #e5175f, #ff9a1f); }
+.vb-dots .d2 { background: linear-gradient(135deg, #1f4fe0, #4fd6f5); }
+.vb-dots .d3 { background: linear-gradient(135deg, #0b6e4f, #7fe3c4); }
+.vb-dots .d4 { background: linear-gradient(135deg, #8a5a10, #f1dcac); }
+.vb-dots .d5 { background: linear-gradient(135deg, #0b0b0b 50%, #f4f1ec 50%); border: 1px solid #555; }

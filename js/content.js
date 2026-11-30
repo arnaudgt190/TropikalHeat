@@ -37,11 +37,22 @@ window.CONTENT = {
     /* Prix de lancement : valable pour les N premières pièces précommandées
        (le compteur lit les précommandes du Google Sheet). actif: false pour l'arrêter. */
     lancement: { actif: true, pieces: 20 },
+    /* Coloris : le design (encre). Chaque coloris existe sur t-shirt noir et blanc. */
+    coloris: [
+      { id: "sunrise", nom: "Sunrise", detail: "dégradé rose → orange", pastille: "linear-gradient(135deg, #e5175f, #f2484a 50%, #ff9a1f)" },
+      /* Ocean (bleu) prêt à réactiver après le sondage :
+      { id: "ocean",   nom: "Ocean",   detail: "dégradé bleu lagon",    pastille: "linear-gradient(135deg, #1f4fe0, #2f8ef0 50%, #4fd6f5)" }, */
+      { id: "classic", nom: "Classic", detail: "une seule couleur",     pastille: "linear-gradient(135deg, #0b0b0b 50%, #f4f1ec 50%)" }
+    ],
     variantes: [
-      { id: "noir-degrade",  nom: "Noir · dos en dégradé",     mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "45 €", prixLancement: "39,99 €" },
-      { id: "blanc-degrade", nom: "Blanc · dos en dégradé",    mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "45 €", prixLancement: "39,99 €" },
-      { id: "noir",          nom: "Noir · impression blanche", mockup: "assets/lookbook/mockup-noir-basique.webp",     prix: "40 €", prixLancement: "34,99 €" },
-      { id: "blanc",         nom: "Blanc · impression noire",  mockup: "assets/lookbook/mockup-blanc-basique.webp",    prix: "40 €", prixLancement: "34,99 €" }
+      { id: "noir-degrade",  coloris: "sunrise", tshirt: "noir",  nom: "Sunrise · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "45 €", prixLancement: "39,99 €" },
+      { id: "blanc-degrade", coloris: "sunrise", tshirt: "blanc", nom: "Sunrise · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "45 €", prixLancement: "39,99 €" },
+      /* Ocean, à réactiver après le sondage :
+      { id: "noir-ocean",    coloris: "ocean",   tshirt: "noir",  nom: "Ocean · t-shirt noir",    mockup: "assets/lookbook/mockup-noir-ocean.webp",       prix: "45 €", prixLancement: "39,99 €" },
+      { id: "blanc-ocean",   coloris: "ocean",   tshirt: "blanc", nom: "Ocean · t-shirt blanc",   mockup: "assets/lookbook/mockup-blanc-ocean.webp",      prix: "45 €", prixLancement: "39,99 €" },
+      */
+      { id: "noir",          coloris: "classic", tshirt: "noir",  nom: "Classic · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-basique.webp",     prix: "40 €", prixLancement: "34,99 €" },
+      { id: "blanc",         coloris: "classic", tshirt: "blanc", nom: "Classic · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-basique.webp",    prix: "40 €", prixLancement: "34,99 €" }
     ],
     /* Bandeau de la Boutique (le message du prix de lancement s'ajoute devant) */
     bandeauBoutique: ["Feel the heat", "Précommande ouverte"],
@@ -123,6 +134,22 @@ window.CONTENT = {
     bouton: "Je m'inscris",
     merci: "C'est noté ! Tu seras parmi les premiers prévenus.",
     mentions: "En t'inscrivant, tu acceptes de recevoir les emails de Tropikal Heat. Tu peux te désinscrire à tout moment."
+  },
+
+  /* Sondage des coloris (page vote.html) */
+  vote: {
+    label: "Sondage · Édition 01",
+    titre: "Choisis ton coloris",
+    texte: "Avant d'imprimer KARUKERA, c'est toi qui décides. Vote pour ton coloris préféré : je produirai ceux qui arrivent en tête.",
+    coloris: [
+      { id: "sunrise",  nom: "Sunrise",  detail: "rose hibiscus → orange mangue" },
+      { id: "ocean",    nom: "Ocean",    detail: "bleu roi → lagon" },
+      { id: "mangrove", nom: "Mangrove", detail: "vert émeraude → vert d'eau" },
+      { id: "sable",    nom: "Sable",    detail: "or profond → sable chaud" },
+      { id: "classic",  nom: "Classic",  detail: "une seule couleur, noir ou blanc" }
+    ],
+    merci: "Merci pour ton vote 🔥 Voici où en est le sondage :",
+    dejaVote: "Tu as déjà voté, merci 🔥 Voici où en est le sondage :"
   },
 
   contact: {

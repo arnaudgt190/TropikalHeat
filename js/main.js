@@ -47,6 +47,7 @@
     ["index.html", "Accueil", "accueil"],
     ["karukera.html", "Boutique", "edition"],
     ["univers.html", "Univers", "univers"],
+    ["vote.html", "Vote", "vote"],
     ["contact.html", "Contact", "contact"]
   ];
   $("#header").innerHTML = `
@@ -230,10 +231,11 @@
         <img src="${v.mockup}" alt="T-shirt KARUKERA ${v.nom}, devant et dos" width="1800" height="1005"${i ? ' loading="lazy"' : ""}>
         <figcaption>${v.nom}</figcaption>
       </figure>`).join("");
-    const vWrap = $("#variants");
+    const cWrap = $("#coloris"), tWrap = $("#tshirts");
     const sWrap = $("#sizes");
     let variant = E.variantes[0];
     let size = E.tailles[1] || E.tailles[0];
+    const trouve = (coloris, tshirt) => E.variantes.find((v) => v.coloris === coloris && v.tshirt === tshirt);
 
     const majLancement = () => {
       const el = $("#launch");
@@ -244,18 +246,34 @@
       variant = v;
       roll($("#price"), prixAffiche(v));
       majLancement();
-      $$("button", vWrap).forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === v.id));
+      $$("button", cWrap).forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === v.coloris));
+      $$("button", tWrap).forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === v.tshirt));
+      const col = E.coloris.find((c) => c.id === v.coloris);
+      $("#coloris-detail").textContent = col ? "· " + col.detail : "";
       if (!fromCar && car.goTo) car.goTo(E.variantes.indexOf(v));
     };
     car.addEventListener("car:change", (e) => pick(E.variantes[e.detail], true));
-    E.variantes.forEach((v) => {
+    /* boutons Coloris (Sunrise, Ocean, Classic) */
+    E.coloris.forEach((c) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.dataset.id = v.id;
+      b.dataset.id = c.id;
       b.className = "swatch";
-      b.innerHTML = `<span style="background:${v.id.startsWith("noir") ? "#0b0b0b" : "#f4f1ec"}"></span><span>${v.nom} · <em>${prixAffiche(v)}</em></span>`;
-      b.addEventListener("click", () => pick(v));
-      vWrap.appendChild(b);
+      b.innerHTML = `<span style="background:${c.pastille}"></span><span>${c.nom} · <em></em></span>`;
+      b.addEventListener("click", () => pick(trouve(c.id, variant.tshirt)));
+      cWrap.appendChild(b);
+    });
+    const prixColoris = () => $$("button", cWrap).forEach((b) => { $("em", b).textContent = prixAffiche(trouve(b.dataset.id, variant.tshirt)); });
+    prixColoris();
+    /* boutons T-shirt (noir, blanc) */
+    [["noir", "Noir", "#0b0b0b"], ["blanc", "Blanc", "#f4f1ec"]].forEach(([id, nom, fond]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.id = id;
+      b.className = "swatch";
+      b.innerHTML = `<span style="background:${fond}"></span><span>${nom}</span>`;
+      b.addEventListener("click", () => pick(trouve(variant.coloris, id)));
+      tWrap.appendChild(b);
     });
     E.tailles.forEach((t) => {
       const b = document.createElement("button");
@@ -273,7 +291,7 @@
     if (stockL) stockL.hidden = !enLancement;
     document.addEventListener("lancement:maj", () => {
       if (stockL) stockL.hidden = !enLancement;
-      $$("button", vWrap).forEach((b, i) => { $("em", b).textContent = prixAffiche(E.variantes[i]); });
+      prixColoris();
       pick(variant, true);
     });
 
@@ -385,6 +403,69 @@
     });
   }
 
+  /* ---------- Page Sondage des coloris ---------- */
+  if (page === "vote") {
+    const V = C.vote, form = $("#vote-form"), grid = $("#vote-grid");
+    let fond = "noir", choix = null;
+    const CLE_VOTE = "th-vote-karukera";
+    grid.innerHTML = V.coloris.map((c) => `
+      <button type="button" class="vote-card" role="radio" aria-checked="false" data-id="${c.id}">
+        <img src="assets/vote/${c.id}-noir.webp" alt="Dos du t-shirt KARUKERA, coloris ${c.nom}" width="720" height="720" loading="lazy">
+        <span class="vc-nom">${c.nom}</span>
+        <span class="vc-detail">${c.detail}</span>
+      </button>`).join("");
+    grid.addEventListener("click", (e) => {
+      const b = e.target.closest(".vote-card");
+      if (!b) return;
+      choix = b.dataset.id;
+      $$(".vote-card", grid).forEach((x) => x.setAttribute("aria-checked", x === b));
+    });
+    $$(".vote-toggle button").forEach((b) => b.addEventListener("click", () => {
+      fond = b.dataset.fond;
+      $$(".vote-toggle button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      $$(".vote-card", grid).forEach((x) => { $("img", x).src = `assets/vote/${x.dataset.id}-${fond}.webp`; });
+    }));
+
+    const afficherResultats = async (intro) => {
+      form.hidden = true;
+      const box = $("#vote-results");
+      box.hidden = false;
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      $("#vote-results-intro").textContent = intro;
+      try {
+        const r = await fetch(C.marque.formulaire + "?action=votes");
+        const j = await r.json();
+        if (!j.ok || !j.coloris) throw new Error();
+        const total = Object.values(j.coloris).reduce((s, n) => s + n, 0) || 1;
+        $("#vote-bars").innerHTML = V.coloris
+          .map((c) => ({ c, n: j.coloris[c.id] || 0 }))
+          .sort((a, b) => b.n - a.n)
+          .map(({ c, n }) => `<li><span class="vb-nom">${c.nom}</span><span class="vb-bar"><span class="vb-fill vb-${c.id}" style="--p:${Math.round(n / total * 100)}%"></span></span><span class="vb-pct">${Math.round(n / total * 100)} %</span></li>`)
+          .join("");
+        $("#vote-total").textContent = `${j.total} vote${pluriel(j.total)} pour l'instant`;
+      } catch (err) {
+        $("#vote-bars").innerHTML = "";
+        $("#vote-total").textContent = "Les résultats s'afficheront bientôt.";
+      }
+    };
+    let dejaVote = false;
+    try { dejaVote = !!localStorage.getItem(CLE_VOTE); } catch (err) { /* navigation privée */ }
+    if (dejaVote) afficherResultats(V.dejaVote);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = $(".form-msg", form);
+      if (!choix) { msg.textContent = "Choisis d'abord ton coloris préféré 👆"; grid.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (!form.tshirt.value) { msg.textContent = "Dis-moi aussi la couleur de t-shirt que tu préfères."; return; }
+      const nom = V.coloris.find((c) => c.id === choix).nom;
+      const ok = await envoyer(form, { _subject: `Vote · ${nom} · t-shirt ${form.tshirt.value}`, type: "Vote", coloris: choix }, "");
+      if (ok) {
+        try { localStorage.setItem(CLE_VOTE, choix); } catch (err) { /* rien */ }
+        afficherResultats(V.merci);
+      }
+    });
+  }
+
   /* ---------- Lien direct vers les messages Instagram ---------- */
   const dm = $("#ig-dm");
   if (dm) dm.href = C.marque.instagramDM || C.marque.instagram;
@@ -460,6 +541,7 @@
     univers:  [[6, "l", 0.9, -14], [40, "r", 1, 12], [78, "l", 0.75, 20]],
     contact:  [[12, "r", 0.9, 16], [58, "l", 0.8, -12]],
     panier:   [[8, "r", 0.8, -16], [60, "l", 0.9, 10]],
+    vote:     [[6, "r", 0.85, -12], [55, "l", 0.8, 14]],
     "404":    [[10, "l", 1, -10], [40, "r", 0.85, 16]]
   };
   const main = $("main");

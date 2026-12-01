@@ -12,7 +12,7 @@ window.CONTENT = {
     /* Adresse du script Google (Apps Script) qui reçoit précommandes, messages et inscriptions */
     formulaire: "https://script.google.com/macros/s/AKfycbwQsh4y664ixW-r9-txINHaNzYIUaTvSaLtTL0_vy2gVPen3EPbfHqrFqtJbVyLvuro/exec",
     instagram: "https://instagram.com/tropikalheat.fwi",
-    tiktok: "https://tiktok.com/@tropikalheat",
+    tiktok: "",   // pas encore de compte : mets le lien ici quand il existe, le lien réapparaîtra dans le pied de page
     instagramDM: "https://ig.me/m/tropikalheat.fwi",
     ville: "Le Gosier, Guadeloupe"
   },

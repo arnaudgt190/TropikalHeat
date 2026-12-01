@@ -79,7 +79,7 @@
       <span>© ${new Date().getFullYear()} ${C.marque.nom} · ${C.marque.ville}</span>
       <span class="foot-links">
         <a href="${C.marque.instagram}" target="_blank" rel="noopener">Instagram</a>
-        <a href="${C.marque.tiktok}" target="_blank" rel="noopener">TikTok</a>
+        ${C.marque.tiktok ? `<a href="${C.marque.tiktok}" target="_blank" rel="noopener">TikTok</a>` : ""}
         <a href="mailto:${C.marque.email}">${C.marque.email}</a>
       </span>
     </div>

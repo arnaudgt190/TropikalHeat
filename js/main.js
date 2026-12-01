@@ -82,6 +82,11 @@
         <a href="${C.marque.tiktok}" target="_blank" rel="noopener">TikTok</a>
         <a href="mailto:${C.marque.email}">${C.marque.email}</a>
       </span>
+    </div>
+    <div class="foot-legal">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">Conditions de vente</a>
+      <a href="confidentialite.html">Confidentialité</a>
     </div>`;
 
   /* ---------- Textes simples : data-c="chemin.dans.content" ---------- */

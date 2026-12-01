@@ -122,7 +122,7 @@
 
   /* ---------- Outils prix ---------- */
   const E = C.edition;
-  const euros = (n) => { n = Math.round(n * 100) / 100; return (Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")) + " €"; };
+  const euros = (n) => { n = Math.round(n * 100) / 100; return (Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")) + "\u00a0€"; };
   const num = (s) => parseFloat(String(s).replace(",", ".")) || 0;
   const pluriel = (n) => n > 1 ? "s" : "";
 
@@ -214,7 +214,7 @@
 
   /* ---------- Livraison par commune ---------- */
   const L = E.livraison;
-  const frais = (km) => (km < L.gratuitSousKm ? 0 : Math.floor(km / L.trancheKm) * L.prixParTranche);
+  const frais = (km) => (km < L.gratuitSousKm ? 0 : (Math.floor((km - L.gratuitSousKm) / L.trancheKm) + 1) * L.prixParTranche);
   const versCommune = (n) => n.startsWith("Les ") ? "aux " + n.slice(4) : n.startsWith("Le ") ? "au " + n.slice(3) : n.startsWith("La ") ? "à la " + n.slice(3) : "à " + n;
   const livraisons = L.communes.map((c) => {
     const gosier = c.nom === "Le Gosier";
@@ -229,6 +229,11 @@
 
   /* ---------- Page Boutique : variantes, tailles, ajout au panier ---------- */
   if (page === "edition") {
+    const pn = $("#pack-note"), PK = E.pack || {};
+    if (pn && PK.actif) {
+      pn.hidden = false;
+      pn.innerHTML = `<b>Pack</b> · −${PK.remiseParPiece} € par pièce dès la 2e${PK.max ? ` (jusqu'à −${PK.max} €)` : ""}, appliqué dans le panier`;
+    }
     const car = $("#product-car");
     /* Slides du carrousel construites depuis content.js */
     $(".car-track", car).innerHTML = E.variantes.map((v, i) => `
@@ -318,6 +323,9 @@
     let ship = livraisons[0];
     const variante = (id) => E.variantes.find((v) => v.id === id);
     const sousTotal = () => panier.reduce((s, l) => s + prixDe(variante(l.id)) * l.qte, 0);
+    const PACK = E.pack || {};
+    const remisePack = (n) => PACK.actif && n >= 2 ? Math.min(PACK.remiseParPiece * (n - 1), PACK.max || Infinity) : 0;
+    const totalFinal = () => sousTotal() - remisePack(nbArticles()) + ship.prix;
 
     const dessiner = () => {
       const n = nbArticles();
@@ -361,9 +369,15 @@
         roll($(".ci-price", li), euros(prixDe(v) * l.qte));
       });
       roll($("#subtotal"), euros(sousTotal()));
+      const remise = remisePack(n), pl = $("#pack-line"), ph = $("#pack-hint");
+      pl.hidden = !remise;
+      if (remise) { $("#pack-label").textContent = `🔥 Remise pack · ${n} pièces`; roll($("#pack-amount"), "−" + euros(remise)); }
+      const enPlus = remisePack(n + 1) - remise;
+      ph.hidden = !PACK.actif || !enPlus;
+      if (enPlus) ph.textContent = n === 1 ? `Ajoute une 2e pièce et économise ${euros(enPlus)} 🔥` : `Encore 1 pièce et tu économises ${euros(enPlus)} de plus`;
       $("#cart-count-title").textContent = `${n} article${pluriel(n)}`;
       $("#ship-note").textContent = ship.detail ? `${ship.detail} · ${ship.prix ? "frais " + euros(ship.prix) : "livraison offerte"}` : "";
-      roll($("#total"), euros(sousTotal() + ship.prix));
+      roll($("#total"), euros(totalFinal()));
       const lc = $("#cart-launch");
       lc.hidden = !enLancement;
       if (enLancement) lc.innerHTML = texteLancement("");
@@ -395,9 +409,9 @@
         modele: lignes.join("\n"),
         taille: panier.map((l) => `${l.qte}×${l.taille}`).join(", "),
         pieces: n,
-        prix: euros(sousTotal()) + (enLancement ? " (prix de lancement)" : ""),
+        prix: euros(sousTotal()) + (enLancement ? " (prix de lancement)" : "") + (remisePack(n) ? ` · remise pack −${euros(remisePack(n))}` : ""),
         livraison: `${ship.nom} : ${ship.prix ? euros(ship.prix) : "gratuite"}`,
-        total: euros(sousTotal() + ship.prix)
+        total: euros(totalFinal())
       }, E.precommande.merci);
       if (ok) {
         panier = [];

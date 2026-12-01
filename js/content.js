@@ -22,7 +22,7 @@ window.CONTENT = {
     titre: "Le soleil de l'archipel, à porter tous les jours.",
     texte: "Tropikal Heat, c'est la chaleur des îles cousue dans un streetwear propre, pensé pour la vie de tous les jours. Des pièces imprimées en Guadeloupe.",
     bouton: "Découvrir l'édition KARUKERA",
-    reassurance: ["Livraison gratuite au Gosier, à Pointe-à-Pitre et aux Abymes", "Tailles S à L", "Impression DTF réalisée en Guadeloupe"],
+    reassurance: ["Livraison gratuite à moins de 20 km du Gosier", "Tailles S à L", "Impression DTF réalisée en Guadeloupe"],
     bandeau: ["Édition limitée", "Streetwear des îles", "Feel the heat", "Karukera", "Made in Guadeloupe", "Précommande ouverte", "Vibration", "L'île aux belles eaux"]
   },
 
@@ -37,6 +37,10 @@ window.CONTENT = {
     /* Prix de lancement : valable pour les N premières pièces précommandées
        (le compteur lit les précommandes du Google Sheet). actif: false pour l'arrêter. */
     lancement: { actif: true, pieces: 20 },
+    /* Pack : remise automatique dans le panier dès 2 pièces.
+       remiseParPiece € de moins pour chaque pièce à partir de la 2e, plafonnée à max € par commande.
+       Mets actif: false pour la désactiver. */
+    pack: { actif: true, remiseParPiece: 5, max: 10 },
     /* Coloris : le design (encre). Chaque coloris existe sur t-shirt noir et blanc. */
     coloris: [
       { id: "sunrise", nom: "Sunrise", detail: "dégradé rose → orange", pastille: "linear-gradient(135deg, #e5175f, #f2484a 50%, #ff9a1f)" },
@@ -59,10 +63,11 @@ window.CONTENT = {
     prix: "À partir de 40 €",
     tailles: ["S", "M", "L"],
     /* Livraison (uniquement en Guadeloupe, pas d'envoi par la poste).
-       Règle : moins de 10 km depuis Le Gosier = gratuit, puis 3 € par tranche de 10 km.
+       Règle : moins de 20 km depuis Le Gosier = gratuit, puis 3 € par tranche de 10 km au-delà
+       (20 à 29 km : 3 €, 30 à 39 km : 6 €, 40 à 49 km : 9 €…).
        Les distances (km) sont des estimations par la route : corrige-les si besoin. */
     livraison: {
-      gratuitSousKm: 10,
+      gratuitSousKm: 20,
       prixParTranche: 3,
       trancheKm: 10,
       communes: [
@@ -98,13 +103,13 @@ window.CONTENT = {
       "Coton 190 g/m², coupe unisexe",
       "Monogramme TH au cœur 6 cm · dos 27 × 36 cm",
       "Impression DTF réalisée en Guadeloupe",
-      "Livraison gratuite au Gosier, à Pointe-à-Pitre et aux Abymes, à partir de 3 € ailleurs en Guadeloupe",
+      "Livraison gratuite à moins de 20 km du Gosier (Pointe-à-Pitre, Les Abymes, Baie-Mahault, Sainte-Anne…), à partir de 3 € ailleurs en Guadeloupe",
       "Édition limitée à 50 pièces, dont les 20 premières au prix de lancement",
       "Livraison en Guadeloupe uniquement pour l'instant (pas encore d'envoi en Martinique, en Guyane ni en métropole)"
     ],
     precommande: {
       titre: "Précommande ouverte",
-      texte: "Réserve ta pièce avant la sortie officielle ! Livraison offerte au Gosier, à Pointe-à-Pitre et aux Abymes, et à partir de 3 € ailleurs en Guadeloupe.",
+      texte: "Réserve ta pièce avant la sortie officielle ! Livraison offerte à moins de 20 km du Gosier, et à partir de 3 € ailleurs en Guadeloupe.",
       /* Colle ici ton lien de paiement Stripe ou SumUp quand il est prêt.
          Tant qu'il est vide, le bouton ouvre le petit formulaire de précommande. */
       lienPaiement: "",

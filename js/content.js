@@ -22,7 +22,7 @@ window.CONTENT = {
     titre: "Le soleil de l'archipel, à porter tous les jours.",
     texte: "Tropikal Heat, c'est la chaleur des îles cousue dans un streetwear propre, pensé pour la vie de tous les jours. Des pièces imprimées en Guadeloupe.",
     bouton: "Découvrir l'édition KARUKERA",
-    reassurance: ["Livraison gratuite à moins de 20 km du Gosier", "Tailles S à L", "Impression DTF réalisée en Guadeloupe"],
+    reassurance: ["Livraison gratuite à moins de 20 km du Gosier", "Tailles S à XL", "Impression DTF réalisée en Guadeloupe"],
     bandeau: ["Édition limitée", "Streetwear des îles", "Feel the heat", "Karukera", "Made in Guadeloupe", "Précommande ouverte", "Vibration", "L'île aux belles eaux"]
   },
 
@@ -61,7 +61,7 @@ window.CONTENT = {
     /* Bandeau de la Boutique (le message du prix de lancement s'ajoute devant) */
     bandeauBoutique: ["Feel the heat", "Précommande ouverte"],
     prix: "À partir de 40 €",
-    tailles: ["S", "M", "L"],
+    tailles: ["S", "M", "L", "XL"],
     /* Livraison (uniquement en Guadeloupe, pas d'envoi par la poste).
        Règle : moins de 20 km depuis Le Gosier = gratuit, puis 3 € par tranche de 10 km au-delà
        (20 à 29 km : 3 €, 30 à 39 km : 6 €, 40 à 49 km : 9 €…).

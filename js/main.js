@@ -12,12 +12,14 @@
 
 
   /* ---------- Envoi d'un formulaire vers le Google Apps Script (arrive dans ta boîte mail) ---------- */
+  const OUVERTURE = Date.now();
   async function envoyer(f, extra, merci) {
     const msg = $(".form-msg", f), btn = $('button[type="submit"]', f);
     if (!f.checkValidity()) { msg.textContent = "Il manque une info : vérifie les champs."; f.reportValidity(); return false; }
     const d = new FormData(f);
-    if (d.get("_gotcha")) return false;
-    d.delete("_gotcha");
+    /* anti-robots : un humain met plus de 3 secondes à remplir un formulaire
+       (l'ancien champ caché était parfois rempli par la saisie automatique de Chrome) */
+    if (Date.now() - OUVERTURE < 3000) { msg.textContent = "Envoi en cours…"; return false; }
     Object.entries(extra).forEach(([k, v]) => d.append(k, v));
     d.append("page", location.pathname);
     btn.disabled = true;

@@ -602,3 +602,17 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 .pay-cancel { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255,154,31,.08); border: 1px solid rgba(255,154,31,.4); color: #ffcf8f; font-size: .92rem; }
 .pay-cancel[hidden], .pay-note[hidden] { display: none; }
 .merci .nf-code { font-size: clamp(4rem, 12vw, 7rem); }
+
+/* ---------- Panier : section « Je commande » à l'horizontale (ordinateur) ---------- */
+@media (min-width: 1100px) {
+  .cart { grid-template-areas: "list box" "order order"; }
+  .cart-order { display: grid; grid-template-columns: minmax(240px, 1fr) 2.2fr; column-gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .cart-order > :not(form) { grid-column: 1; }
+  .cart-order > form { grid-column: 2; grid-row: 1 / span 4; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .cart-order .form-msg, .cart-order .pay-note { grid-column: 1 / -1; }
+  .cart-order textarea { height: 48px; min-height: 48px; resize: vertical; }
+  .cart-order > form > .btn { letter-spacing: 0.12em; padding-left: 16px; padding-right: 16px; white-space: nowrap; }
+  .cart-order > form > .btn { width: 100%; justify-content: center; }
+  .cart-order > form > .btn.ghost { margin-top: 0; }
+  .cart-order .pay-note { text-align: left; }
+}

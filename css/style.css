@@ -595,3 +595,10 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 .pack-note { margin: 4px 0 14px; font-size: .9rem; color: #d7d2ca; }
 .pack-note b { background: var(--heat); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .08em; text-transform: uppercase; }
 #pack-amount { display: inline-flex; align-items: center; font: 600 1.05rem/1 var(--label); letter-spacing: 0.02em; color: var(--mangue); }
+
+/* ---------- Paiement en ligne ---------- */
+.po-form .btn.ghost { margin-top: -4px; }
+.pay-note { margin: 2px 0 0; font-size: .82rem; color: #a7a29a; text-align: center; }
+.pay-cancel { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255,154,31,.08); border: 1px solid rgba(255,154,31,.4); color: #ffcf8f; font-size: .92rem; }
+.pay-cancel[hidden], .pay-note[hidden] { display: none; }
+.merci .nf-code { font-size: clamp(4rem, 12vw, 7rem); }

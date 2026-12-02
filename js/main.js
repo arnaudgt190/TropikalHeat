@@ -399,10 +399,50 @@
     dessiner();
 
     const po = $("#po-form");
+    const PAY = !!C.marque.paiementEnLigne && !!C.marque.formulaire;
+    const btnPay = $("#btn-payer"), btnPre = $("#btn-precommande");
+    let mode = "pre";
+    btnPre.addEventListener("click", () => { mode = "pre"; });
+    btnPay.addEventListener("click", () => { mode = "pay"; });
+    if (PAY) {
+      btnPay.hidden = false;
+      btnPre.classList.add("ghost");
+      btnPre.textContent = "Précommander, je paierai plus tard";
+      $("#po-titre").textContent = "Je commande";
+      $("#po-intro").textContent = "Paie maintenant par carte en toute sécurité, ou précommande et règle plus tard. Les pièces partent aux premiers qui règlent.";
+      $("#pay-note").hidden = false;
+      const majPay = () => { btnPay.textContent = `Payer ${euros(totalFinal())} par carte`; };
+      majPay();
+      ["panier:maj", "lancement:maj"].forEach((ev) => document.addEventListener(ev, majPay));
+      liste.addEventListener("click", () => setTimeout(majPay));
+      sel.addEventListener("change", majPay);
+      if (new URLSearchParams(location.search).get("annule")) $("#pay-cancel").hidden = false;
+    }
+    const payer = async () => {
+      const msg = $(".form-msg", po);
+      if (!po.checkValidity()) { msg.textContent = "Il manque une info : vérifie les champs."; po.reportValidity(); return; }
+      if (Date.now() - OUVERTURE < 3000) return;
+      btnPay.disabled = btnPre.disabled = true;
+      msg.textContent = "Ouverture du paiement sécurisé…";
+      const d = new URLSearchParams(new FormData(po));
+      d.append("type", "Paiement");
+      d.append("panier", JSON.stringify(panier.map((l) => ({ id: l.id, taille: l.taille, qte: l.qte }))));
+      d.append("commune", sel.value);
+      try {
+        const r = await fetch(C.marque.formulaire, { method: "POST", body: d });
+        const j = await r.json();
+        if (j.ok && j.url) { location.href = j.url; return; }
+        throw new Error(j.erreur || "erreur");
+      } catch (err) {
+        btnPay.disabled = btnPre.disabled = false;
+        msg.textContent = "Le paiement en ligne n'a pas pu s'ouvrir. Réessaie dans un instant, ou choisis « Précommander » : je te recontacte pour le paiement.";
+      }
+    };
     po.addEventListener("submit", async (e) => {
       e.preventDefault();
       const n = nbArticles();
       if (!n) return;
+      if (PAY && mode === "pay") return payer();
       const lignes = panier.map((l) => { const v = variante(l.id); return `${l.qte} × ${v.nom} · taille ${l.taille} · ${euros(prixDe(v) * l.qte)}`; });
       const ok = await envoyer(po, {
         _subject: `Précommande ${E.nom} · ${n} pièce${pluriel(n)} · ${ship.nom}`,
@@ -422,6 +462,28 @@
         $(".cart-head p").textContent = "";
       }
     });
+  }
+
+  /* ---------- Page Merci (retour après le paiement Stripe) ---------- */
+  if (page === "merci") {
+    const id = new URLSearchParams(location.search).get("session_id") || "";
+    const titre = $("#merci-titre"), texte = $("#merci-texte");
+    const attente = "Ton paiement est en cours de vérification : tu vas recevoir un mail de confirmation dans quelques minutes. Une question ? Écris-moi.";
+    const verifier = async (essai) => {
+      try {
+        const r = await fetch(C.marque.formulaire + "?action=verifier&session_id=" + encodeURIComponent(id));
+        const j = await r.json();
+        if (j.ok && j.paye) {
+          titre.textContent = `Merci${j.prenom ? " " + j.prenom : ""} !`;
+          texte.innerHTML = `Ton paiement de <b>${j.total}</b> est bien reçu 🔥 Ta commande est confirmée : je te recontacte très vite pour la livraison en main propre. Un mail de confirmation t'attend dans ta boîte.`;
+          panier = []; sauverPanier();
+          return;
+        }
+      } catch (err) { /* nouvel essai ci-dessous */ }
+      if (essai < 4) setTimeout(() => verifier(essai + 1), 2500);
+      else texte.textContent = attente;
+    };
+    if (id) verifier(0); else texte.textContent = attente;
   }
 
   /* ---------- Page Sondage des coloris ---------- */
@@ -563,7 +625,8 @@
     contact:  [[12, "r", 0.9, 16], [58, "l", 0.8, -12]],
     panier:   [[8, "r", 0.8, -16], [60, "l", 0.9, 10]],
     vote:     [[6, "r", 0.85, -12], [55, "l", 0.8, 14]],
-    "404":    [[10, "l", 1, -10], [40, "r", 0.85, 16]]
+    "404":    [[10, "l", 1, -10], [40, "r", 0.85, 16]],
+    "merci":  [[10, "l", 1, -10], [40, "r", 0.85, 16]]
   };
   const main = $("main");
   if (main && FLEURS[page]) {

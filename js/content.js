@@ -16,7 +16,7 @@ window.CONTENT = {
     instagramDM: "https://ig.me/m/tropikalheat.fwi",
     /* true = bouton « Payer par carte » (Stripe) dans le panier.
        Ne l'active qu'une fois la clé STRIPE_KEY collée dans les propriétés du script Google. */
-    paiementEnLigne: true,
+    paiementEnLigne: false,
     ville: "Le Gosier, Guadeloupe"
   },
 

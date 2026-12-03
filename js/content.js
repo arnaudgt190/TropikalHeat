@@ -148,7 +148,7 @@ window.CONTENT = {
   vote: {
     label: "Sondage · Édition 01",
     titre: "Choisis ton coloris",
-    texte: "Avant l'impression, c'est toi qui décides. Vote pour ton coloris préféré : je produirai ceux qui arrivent en tête.",
+    texte: "Avant l'impression, c'est toi qui décides. Choisis jusqu'à 2 coloris préférés : je produirai ceux qui arrivent en tête.",
     coloris: [
       { id: "sunrise",  nom: "Sunrise",  detail: "rose hibiscus → orange mangue" },
       { id: "ocean",    nom: "Ocean",    detail: "bleu roi → lagon" },

@@ -623,3 +623,9 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 @media (prefers-reduced-motion: reduce) { .merci-logo { animation: none; } }
 .btn-insta { display: inline-flex; align-items: center; gap: 10px; }
 .btn-insta svg { flex: none; }
+
+/* ---------- Sondage : 2 coloris maximum ---------- */
+.vote-card { position: relative; }
+.vc-rang { position: absolute; top: 18px; left: 18px; z-index: 1; padding: 4px 10px; border-radius: 99px; background: var(--heat-x); color: #000; font: 700 .72rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; }
+.vc-rang:empty { display: none; }
+.vote-max { color: var(--gris); font-weight: 400; letter-spacing: .04em; text-transform: none; }

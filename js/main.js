@@ -489,10 +489,12 @@
   /* ---------- Page Sondage des coloris ---------- */
   if (page === "vote") {
     const V = C.vote, form = $("#vote-form"), grid = $("#vote-grid");
-    let fond = "noir", choix = null;
+    let fond = "noir", choix = [];
+    const MAX_CHOIX = 2;
     const CLE_VOTE = "th-vote-karukera";
     grid.innerHTML = V.coloris.map((c) => `
-      <button type="button" class="vote-card" role="radio" aria-checked="false" data-id="${c.id}">
+      <button type="button" class="vote-card" role="checkbox" aria-checked="false" data-id="${c.id}">
+        <span class="vc-rang" aria-hidden="true"></span>
         <img src="assets/vote/${c.id}-noir.webp" alt="Dos du t-shirt KARUKERA, coloris ${c.nom}" width="720" height="720" loading="lazy">
         <span class="vc-nom">${c.nom}</span>
         <span class="vc-detail">${c.detail}</span>
@@ -500,8 +502,16 @@
     grid.addEventListener("click", (e) => {
       const b = e.target.closest(".vote-card");
       if (!b) return;
-      choix = b.dataset.id;
-      $$(".vote-card", grid).forEach((x) => x.setAttribute("aria-checked", x === b));
+      const id = b.dataset.id, msg = $(".form-msg", form);
+      msg.textContent = "";
+      if (choix.includes(id)) choix = choix.filter((x) => x !== id);
+      else if (choix.length < MAX_CHOIX) choix.push(id);
+      else { msg.textContent = `${MAX_CHOIX} coloris maximum : retire-en un pour en choisir un autre 😉`; return; }
+      $$(".vote-card", grid).forEach((x) => {
+        const rang = choix.indexOf(x.dataset.id);
+        x.setAttribute("aria-checked", rang >= 0);
+        $(".vc-rang", x).textContent = rang >= 0 ? (rang === 0 ? "1er choix" : "2e choix") : "";
+      });
     });
     $$(".vote-toggle button").forEach((b) => b.addEventListener("click", () => {
       fond = b.dataset.fond;
@@ -519,13 +529,20 @@
         const r = await fetch(C.marque.formulaire + "?action=votes");
         const j = await r.json();
         if (!j.ok || !j.coloris) throw new Error();
-        const total = Object.values(j.coloris).reduce((s, n) => s + n, 0) || 1;
+        /* un vote peut contenir 2 coloris (« sunrise,ocean ») : on compte chaque coloris,
+           et le pourcentage est calculé sur le nombre de votants */
+        const compte = {};
+        Object.entries(j.coloris).forEach(([cle, n]) => String(cle).split(",").forEach((id) => {
+          id = id.trim(); if (id) compte[id] = (compte[id] || 0) + n;
+        }));
+        j.coloris = compte;
+        const total = j.total || 1;
         $("#vote-bars").innerHTML = V.coloris
           .map((c) => ({ c, n: j.coloris[c.id] || 0 }))
           .sort((a, b) => b.n - a.n)
           .map(({ c, n }) => `<li><span class="vb-nom">${c.nom}</span><span class="vb-bar"><span class="vb-fill vb-${c.id}" style="--p:${Math.round(n / total * 100)}%"></span></span><span class="vb-pct">${Math.round(n / total * 100)} %</span></li>`)
           .join("");
-        $("#vote-total").textContent = `${j.total} vote${pluriel(j.total)} pour l'instant`;
+        $("#vote-total").textContent = `${j.total} votant${pluriel(j.total)} pour l'instant · chacun peut choisir jusqu'à ${MAX_CHOIX} coloris`;
       } catch (err) {
         $("#vote-bars").innerHTML = "";
         $("#vote-total").textContent = "Les résultats s'afficheront bientôt.";
@@ -538,12 +555,12 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = $(".form-msg", form);
-      if (!choix) { msg.textContent = "Choisis d'abord ton coloris préféré 👆"; grid.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (!choix.length) { msg.textContent = "Choisis d'abord 1 ou 2 coloris 👆"; grid.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
       if (!form.tshirt.value) { msg.textContent = "Dis-moi aussi la couleur de t-shirt que tu préfères."; return; }
-      const nom = V.coloris.find((c) => c.id === choix).nom;
-      const ok = await envoyer(form, { _subject: `Vote · ${nom} · t-shirt ${form.tshirt.value}`, type: "Vote", coloris: choix }, "");
+      const noms = choix.map((id) => V.coloris.find((c) => c.id === id).nom).join(" + ");
+      const ok = await envoyer(form, { _subject: `Vote · ${noms} · t-shirt ${form.tshirt.value}`, type: "Vote", coloris: choix.join(",") }, "");
       if (ok) {
-        try { localStorage.setItem(CLE_VOTE, choix); } catch (err) { /* rien */ }
+        try { localStorage.setItem(CLE_VOTE, choix.join(",")); } catch (err) { /* rien */ }
         afficherResultats(V.merci);
       }
     });

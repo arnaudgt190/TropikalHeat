@@ -46,20 +46,25 @@ window.CONTENT = {
     pack: { actif: true, remiseParPiece: 5, max: 10 },
     /* Coloris : le design (encre). Chaque coloris existe sur t-shirt noir et blanc. */
     coloris: [
-      { id: "sunrise", nom: "Sunrise", detail: "dégradé rose → orange", pastille: "linear-gradient(135deg, #e5175f, #f2484a 50%, #ff9a1f)" },
-      /* Ocean (bleu) prêt à réactiver après le sondage :
-      { id: "ocean",   nom: "Ocean",   detail: "dégradé bleu lagon",    pastille: "linear-gradient(135deg, #1f4fe0, #2f8ef0 50%, #4fd6f5)" }, */
-      { id: "classic", nom: "Classic", detail: "une seule couleur",     pastille: "linear-gradient(135deg, #0b0b0b 50%, #f4f1ec 50%)" }
+      { id: "sunrise",  nom: "Sunrise",  detail: "dégradé rose → orange", vedette: true, pastille: "linear-gradient(135deg, #e5175f, #f2484a 50%, #ff9a1f)" },
+      { id: "ocean",    nom: "Ocean",    detail: "dégradé bleu lagon", pastille: "linear-gradient(135deg, #1f4fe0, #2f8ef0 50%, #4fd6f5)" },
+      { id: "mangrove", nom: "Mangrove", detail: "vert émeraude → vert d'eau", pastille: "linear-gradient(135deg, #12704f, #1a8662 50%, #70cab2)" },
+      { id: "sable",    nom: "Sable",    detail: "or profond → sable chaud", pastille: "linear-gradient(135deg, #876b35, #b8904a 50%, #e4ba6f)" },
+      { id: "classic",  nom: "Classic",  detail: "une seule couleur", pastille: "linear-gradient(135deg, #0b0b0b 50%, #f4f1ec 50%)" }
     ],
+    /* Production : tout est imprimé à la demande (texte affiché sous les coloris) */
+    production: "🕐 Imprimé à la demande en Guadeloupe, dès réception du paiement. Expédié sous 2 à 3 semaines.",
     variantes: [
-      { id: "noir-degrade",  coloris: "sunrise", tshirt: "noir",  nom: "Sunrise · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "45 €", prixLancement: "39,99 €" },
-      { id: "blanc-degrade", coloris: "sunrise", tshirt: "blanc", nom: "Sunrise · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "45 €", prixLancement: "39,99 €" },
-      /* Ocean, à réactiver après le sondage :
-      { id: "noir-ocean",    coloris: "ocean",   tshirt: "noir",  nom: "Ocean · t-shirt noir",    mockup: "assets/lookbook/mockup-noir-ocean.webp",       prix: "45 €", prixLancement: "39,99 €" },
-      { id: "blanc-ocean",   coloris: "ocean",   tshirt: "blanc", nom: "Ocean · t-shirt blanc",   mockup: "assets/lookbook/mockup-blanc-ocean.webp",      prix: "45 €", prixLancement: "39,99 €" },
-      */
-      { id: "noir",          coloris: "classic", tshirt: "noir",  nom: "Classic · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-basique.webp",     prix: "40 €", prixLancement: "34,99 €" },
-      { id: "blanc",         coloris: "classic", tshirt: "blanc", nom: "Classic · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-basique.webp",    prix: "40 €", prixLancement: "34,99 €" }
+      { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "45 €", prixLancement: "39,99 €" },
+      { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "45 €", prixLancement: "39,99 €" },
+      { id: "noir-ocean",    coloris: "ocean",    tshirt: "noir",  nom: "Ocean · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-ocean.webp",       prix: "45 €", prixLancement: "39,99 €" },
+      { id: "blanc-ocean",   coloris: "ocean",    tshirt: "blanc", nom: "Ocean · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-ocean.webp",      prix: "45 €", prixLancement: "39,99 €" },
+      { id: "noir-mangrove", coloris: "mangrove", tshirt: "noir",  nom: "Mangrove · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-mangrove.webp",    prix: "45 €", prixLancement: "39,99 €" },
+      { id: "blanc-mangrove",coloris: "mangrove", tshirt: "blanc", nom: "Mangrove · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-mangrove.webp",   prix: "45 €", prixLancement: "39,99 €" },
+      { id: "noir-sable",    coloris: "sable",    tshirt: "noir",  nom: "Sable · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-sable.webp",       prix: "45 €", prixLancement: "39,99 €" },
+      { id: "blanc-sable",   coloris: "sable",    tshirt: "blanc", nom: "Sable · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-sable.webp",      prix: "45 €", prixLancement: "39,99 €" },
+      { id: "noir",          coloris: "classic",  tshirt: "noir",  nom: "Classic · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-basique.webp",     prix: "40 €", prixLancement: "34,99 €" },
+      { id: "blanc",         coloris: "classic",  tshirt: "blanc", nom: "Classic · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-basique.webp",    prix: "40 €", prixLancement: "34,99 €" }
     ],
     /* Bandeau de la Boutique (le message du prix de lancement s'ajoute devant) */
     bandeauBoutique: ["Feel the heat", "Précommande ouverte"],
@@ -105,9 +110,9 @@ window.CONTENT = {
     details: [
       "Coton 190 g/m², coupe unisexe",
       "Monogramme TH au cœur 6 cm · dos 27 × 36 cm",
-      "Impression DTF réalisée en Guadeloupe",
+      "Impression DTF à la demande, réalisée en Guadeloupe dès réception du paiement",
       "Livraison gratuite à moins de 20 km du Gosier (Pointe-à-Pitre, Les Abymes, Baie-Mahault, Sainte-Anne…), à partir de 3 € ailleurs en Guadeloupe",
-      "Édition limitée à 50 pièces, dont les 20 premières au prix de lancement",
+      "Édition limitée à 50 pièces tous coloris confondus, dont les 20 premières au prix de lancement",
       "Livraison en Guadeloupe uniquement pour l'instant (pas encore d'envoi en Martinique, en Guyane ni en métropole)"
     ],
     precommande: {
@@ -146,9 +151,9 @@ window.CONTENT = {
 
   /* Sondage des coloris (page vote.html) */
   vote: {
-    label: "Sondage · Édition 01",
-    titre: "Choisis ton coloris",
-    texte: "Avant l'impression, c'est toi qui décides. Choisis jusqu'à 2 coloris préférés : je produirai ceux qui arrivent en tête.",
+    label: "Coloris préféré · Édition 01",
+    titre: "Ton coloris préféré",
+    texte: "Les 5 coloris sont tous dispo en boutique 🔥 Vote pour tes 2 préférés et découvre le coloris favori de la communauté Tropikal Heat.",
     coloris: [
       { id: "sunrise",  nom: "Sunrise",  detail: "rose hibiscus → orange mangue" },
       { id: "ocean",    nom: "Ocean",    detail: "bleu roi → lagon" },
@@ -156,8 +161,8 @@ window.CONTENT = {
       { id: "sable",    nom: "Sable",    detail: "or profond → sable chaud" },
       { id: "classic",  nom: "Classic",  detail: "une seule couleur, noir ou blanc" }
     ],
-    merci: "Merci pour ton vote 🔥 Voici où en est le sondage :",
-    dejaVote: "Tu as déjà voté, merci 🔥 Voici où en est le sondage :"
+    merci: "Merci pour ton vote 🔥 Voici le classement de la communauté :",
+    dejaVote: "Tu as déjà voté, merci 🔥 Voici le classement de la communauté :"
   },
 
   contact: {

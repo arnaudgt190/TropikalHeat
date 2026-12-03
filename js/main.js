@@ -239,7 +239,7 @@
     const car = $("#product-car");
     /* Slides du carrousel construites depuis content.js */
     $(".car-track", car).innerHTML = E.variantes.map((v, i) => `
-      <figure class="car-slide" aria-roledescription="diapositive" aria-label="${i + 1} sur ${E.variantes.length}">
+      <figure class="car-slide" data-id="${v.id}" aria-roledescription="diapositive"${v.coloris === E.variantes[0].coloris ? "" : " hidden"}>
         <img src="${v.mockup}" alt="T-shirt KARUKERA ${v.nom}, devant et dos" width="1800" height="1005"${i ? ' loading="lazy"' : ""}>
         <figcaption>${v.nom}</figcaption>
       </figure>`).join("");
@@ -262,19 +262,42 @@
       $$("button", tWrap).forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === v.tshirt));
       const col = E.coloris.find((c) => c.id === v.coloris);
       $("#coloris-detail").textContent = col ? "· " + col.detail : "";
-      if (!fromCar && car.goTo) car.goTo(E.variantes.indexOf(v));
+      /* carrousel : seulement les photos du coloris choisi (t-shirt noir et blanc) */
+      const slidesCar = $$(".car-slide", car);
+      const change = slidesCar.some((sl) => sl.hidden !== (variante(sl.dataset.id).coloris !== v.coloris));
+      slidesCar.forEach((sl) => { sl.hidden = variante(sl.dataset.id).coloris !== v.coloris; });
+      const pos = slidesCar.filter((sl) => !sl.hidden).findIndex((sl) => sl.dataset.id === v.id);
+      if (change && car.refresh) car.refresh(pos);
+      else if (!fromCar && car.goTo) car.goTo(pos);
     };
-    car.addEventListener("car:change", (e) => pick(E.variantes[e.detail], true));
+    const variante = (id) => E.variantes.find((x) => x.id === id);
+    car.addEventListener("car:change", (e) => {
+      const sl = $$(".car-slide", car).filter((x) => !x.hidden)[e.detail];
+      if (sl && sl.dataset.id !== variant.id) pick(variante(sl.dataset.id), true);
+    });
     /* boutons Coloris (Sunrise, Ocean, Classic) */
+    const dn = $("#demande-note");
+    if (dn && E.production) { dn.textContent = E.production; dn.hidden = false; }
     E.coloris.forEach((c) => {
       const b = document.createElement("button");
       b.type = "button";
       b.dataset.id = c.id;
       b.className = "swatch";
-      b.innerHTML = `<span style="background:${c.pastille}"></span><span>${c.nom} · <em></em></span>`;
+      b.innerHTML = `<span style="background:${c.pastille}"></span><span>${c.nom} · <em></em></span>` +
+        (c.vedette ? `<small class="sw-badge sw-phare">Pièce phare</small>` : "");
       b.addEventListener("click", () => pick(trouve(c.id, variant.tshirt)));
       cWrap.appendChild(b);
     });
+    if (C.marque.formulaire) fetch(C.marque.formulaire + "?action=votes").then((r) => r.json()).then((j) => {
+      if (!j.ok || !j.coloris) return;
+      const compte = {};
+      Object.entries(j.coloris).forEach(([cle, n]) => String(cle).split(",").forEach((id) => {
+        id = id.trim(); if (id) compte[id] = (compte[id] || 0) + n;
+      }));
+      const top = Object.keys(compte).sort((a, b) => compte[b] - compte[a])[0];
+      const btn = top && $(`button[data-id="${top}"]`, cWrap);
+      if (btn) btn.insertAdjacentHTML("beforeend", `<small class="sw-badge sw-fav" title="Coloris préféré de la communauté">⭐ Favori</small>`);
+    }).catch(() => {});
     const prixColoris = () => $$("button", cWrap).forEach((b) => { $("em", b).textContent = prixAffiche(trouve(b.dataset.id, variant.tshirt)); });
     prixColoris();
     /* boutons T-shirt (noir, blanc) */
@@ -595,17 +618,23 @@
   /* ---------- Carrousel (accueil) ---------- */
   $$("[data-carousel]").forEach((car) => {
     const track = $(".car-track", car);
-    const slides = $$(".car-slide", car);
     const dotsWrap = $(".car-dots", car);
-    let index = 0;
-    const dots = slides.map((s, i) => {
-      const d = document.createElement("button");
-      d.type = "button";
-      d.setAttribute("aria-label", `Voir ${s.querySelector("figcaption").textContent.toLowerCase()}`);
-      d.addEventListener("click", () => go(i));
-      dotsWrap.appendChild(d);
-      return d;
-    });
+    let index = 0, slides = [], dots = [];
+    const construire = () => {
+      slides = $$(".car-slide", car).filter((s) => !s.hidden);
+      dotsWrap.innerHTML = "";
+      dots = slides.map((s, i) => {
+        s.setAttribute("aria-label", `${i + 1} sur ${slides.length}`);
+        const d = document.createElement("button");
+        d.type = "button";
+        d.setAttribute("aria-label", `Voir ${s.querySelector("figcaption").textContent.toLowerCase()}`);
+        d.addEventListener("click", () => go(i));
+        dotsWrap.appendChild(d);
+        return d;
+      });
+      dotsWrap.hidden = slides.length < 2;
+    };
+    construire();
     const mark = () => {
       dots.forEach((d, i) => d.setAttribute("aria-current", i === index));
       car.dispatchEvent(new CustomEvent("car:change", { detail: index }));
@@ -616,6 +645,14 @@
       mark();
     };
     car.goTo = (i) => { if (i !== index) { stop(); go(i); } };
+    car.refresh = (i) => {
+      construire();
+      index = Math.max(0, i || 0);
+      track.style.scrollBehavior = "auto";
+      track.scrollLeft = index * track.clientWidth;
+      track.style.scrollBehavior = "";
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === index));
+    };
     $(".prev", car).addEventListener("click", () => { go(index - 1); stop(); });
     $(".next", car).addEventListener("click", () => { go(index + 1); stop(); });
     track.addEventListener("scroll", () => {

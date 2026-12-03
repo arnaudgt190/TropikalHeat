@@ -629,3 +629,9 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 .vc-rang { position: absolute; top: 18px; left: 18px; z-index: 1; padding: 4px 10px; border-radius: 99px; background: var(--heat-x); color: #000; font: 700 .72rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; }
 .vc-rang:empty { display: none; }
 .vote-max { color: var(--gris); font-weight: 400; letter-spacing: .04em; text-transform: none; }
+
+/* ---------- Coloris à la demande ---------- */
+.sw-badge { font: 600 0.62rem/1 var(--label); letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 7px; border-radius: 999px; color: var(--gris); border: 1px solid rgba(244, 241, 236, 0.22); }
+.sw-badge.sw-phare { color: #000; border: 0; background: linear-gradient(135deg, #e5175f, #f2484a 50%, #ff9a1f); }
+.demande-note { margin: 0.9rem 0 0; padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; line-height: 1.45; color: #d7d2ca; background: rgba(79, 214, 245, 0.07); border: 1px solid rgba(79, 214, 245, 0.25); }
+.sw-badge.sw-fav { color: #ffd76a; border-color: rgba(255, 215, 106, 0.45); }

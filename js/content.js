@@ -26,7 +26,7 @@ window.CONTENT = {
     texte: "Tropikal Heat, c'est la chaleur des îles cousue dans un streetwear propre, pensé pour la vie de tous les jours. Des pièces imprimées en Guadeloupe.",
     bouton: "Découvrir l'édition KARUKERA",
     reassurance: ["Livraison gratuite à moins de 20 km du Gosier", "Tailles S à XL", "Impression DTF réalisée en Guadeloupe"],
-    bandeau: ["Édition limitée", "Streetwear des îles", "Feel the heat", "Karukera", "Made in Guadeloupe", "Précommande ouverte", "Vibration", "L'île aux belles eaux"]
+    bandeau: ["Imprimé à la demande", "Streetwear des îles", "Feel the heat", "Karukera", "Made in Guadeloupe", "Précommande ouverte", "Vibration", "L'île aux belles eaux"]
   },
 
   edition: {
@@ -39,7 +39,7 @@ window.CONTENT = {
        Change le prix des versions dégradées ici si besoin. */
     /* Prix de lancement : valable pour les N premières pièces précommandées
        (le compteur lit les précommandes du Google Sheet). actif: false pour l'arrêter. */
-    lancement: { actif: true, pieces: 20 },
+    lancement: { actif: false, pieces: 20 },
     /* Pack : remise automatique dans le panier dès 2 pièces.
        remiseParPiece € de moins pour chaque pièce à partir de la 2e, plafonnée à max € par commande.
        Mets actif: false pour la désactiver. */
@@ -55,16 +55,16 @@ window.CONTENT = {
     /* Production : tout est imprimé à la demande (texte affiché sous les coloris) */
     production: "🕐 Imprimé à la demande en Guadeloupe, dès réception du paiement. Expédié sous 2 à 3 semaines.",
     variantes: [
-      { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "45 €", prixLancement: "39,99 €" },
-      { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "45 €", prixLancement: "39,99 €" },
-      { id: "noir-ocean",    coloris: "ocean",    tshirt: "noir",  nom: "Ocean · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-ocean.webp",       prix: "45 €", prixLancement: "39,99 €" },
-      { id: "blanc-ocean",   coloris: "ocean",    tshirt: "blanc", nom: "Ocean · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-ocean.webp",      prix: "45 €", prixLancement: "39,99 €" },
-      { id: "noir-mangrove", coloris: "mangrove", tshirt: "noir",  nom: "Mangrove · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-mangrove.webp",    prix: "45 €", prixLancement: "39,99 €" },
-      { id: "blanc-mangrove",coloris: "mangrove", tshirt: "blanc", nom: "Mangrove · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-mangrove.webp",   prix: "45 €", prixLancement: "39,99 €" },
-      { id: "noir-sable",    coloris: "sable",    tshirt: "noir",  nom: "Sable · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-sable.webp",       prix: "45 €", prixLancement: "39,99 €" },
-      { id: "blanc-sable",   coloris: "sable",    tshirt: "blanc", nom: "Sable · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-sable.webp",      prix: "45 €", prixLancement: "39,99 €" },
-      { id: "noir",          coloris: "classic",  tshirt: "noir",  nom: "Classic · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-basique.webp",     prix: "40 €", prixLancement: "34,99 €" },
-      { id: "blanc",         coloris: "classic",  tshirt: "blanc", nom: "Classic · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-basique.webp",    prix: "40 €", prixLancement: "34,99 €" }
+      { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "39,99 €", prixLancement: "39,99 €" },
+      { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "39,99 €", prixLancement: "39,99 €" },
+      { id: "noir-ocean",    coloris: "ocean",    tshirt: "noir",  nom: "Ocean · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-ocean.webp",       prix: "39,99 €", prixLancement: "39,99 €" },
+      { id: "blanc-ocean",   coloris: "ocean",    tshirt: "blanc", nom: "Ocean · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-ocean.webp",      prix: "39,99 €", prixLancement: "39,99 €" },
+      { id: "noir-mangrove", coloris: "mangrove", tshirt: "noir",  nom: "Mangrove · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-mangrove.webp",    prix: "39,99 €", prixLancement: "39,99 €" },
+      { id: "blanc-mangrove",coloris: "mangrove", tshirt: "blanc", nom: "Mangrove · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-mangrove.webp",   prix: "39,99 €", prixLancement: "39,99 €" },
+      { id: "noir-sable",    coloris: "sable",    tshirt: "noir",  nom: "Sable · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-sable.webp",       prix: "39,99 €", prixLancement: "39,99 €" },
+      { id: "blanc-sable",   coloris: "sable",    tshirt: "blanc", nom: "Sable · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-sable.webp",      prix: "39,99 €", prixLancement: "39,99 €" },
+      { id: "noir",          coloris: "classic",  tshirt: "noir",  nom: "Classic · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-basique.webp",     prix: "34,99 €", prixLancement: "34,99 €" },
+      { id: "blanc",         coloris: "classic",  tshirt: "blanc", nom: "Classic · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-basique.webp",    prix: "34,99 €", prixLancement: "34,99 €" }
     ],
     /* Bandeau de la Boutique (le message du prix de lancement s'ajoute devant) */
     bandeauBoutique: ["Feel the heat", "Précommande ouverte"],
@@ -112,7 +112,6 @@ window.CONTENT = {
       "Monogramme TH au cœur 6 cm · dos 27 × 36 cm",
       "Impression DTF à la demande, réalisée en Guadeloupe dès réception du paiement",
       "Livraison gratuite à moins de 20 km du Gosier (Pointe-à-Pitre, Les Abymes, Baie-Mahault, Sainte-Anne…), à partir de 3 € ailleurs en Guadeloupe",
-      "Édition limitée à 50 pièces tous coloris confondus, dont les 20 premières au prix de lancement",
       "Livraison en Guadeloupe uniquement pour l'instant (pas encore d'envoi en Martinique, en Guyane ni en métropole)"
     ],
     precommande: {

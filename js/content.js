@@ -153,7 +153,7 @@ window.CONTENT = {
   vote: {
     label: "Coloris préféré · Édition 01",
     titre: "Ton coloris préféré",
-    texte: "Les 5 coloris sont tous dispo en boutique 🔥 Vote pour tes 2 préférés et découvre le coloris favori de la communauté Tropikal Heat.",
+    texte: "Les 5 coloris sont tous dispo en boutique 🔥 Vote pour tes 3 préférés et découvre le coloris favori de la communauté Tropikal Heat.",
     coloris: [
       { id: "sunrise",  nom: "Sunrise",  detail: "rose hibiscus → orange mangue" },
       { id: "ocean",    nom: "Ocean",    detail: "bleu roi → lagon" },

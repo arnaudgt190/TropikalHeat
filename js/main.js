@@ -513,7 +513,7 @@
   if (page === "vote") {
     const V = C.vote, form = $("#vote-form"), grid = $("#vote-grid");
     let fond = "noir", choix = [];
-    const MAX_CHOIX = 2;
+    const MAX_CHOIX = 3;
     const CLE_VOTE = "th-vote-karukera";
     grid.innerHTML = V.coloris.map((c) => `
       <button type="button" class="vote-card" role="checkbox" aria-checked="false" data-id="${c.id}">
@@ -533,7 +533,7 @@
       $$(".vote-card", grid).forEach((x) => {
         const rang = choix.indexOf(x.dataset.id);
         x.setAttribute("aria-checked", rang >= 0);
-        $(".vc-rang", x).textContent = rang >= 0 ? (rang === 0 ? "1er choix" : "2e choix") : "";
+        $(".vc-rang", x).textContent = rang >= 0 ? (rang === 0 ? "1er choix" : `${rang + 1}e choix`) : "";
       });
     });
     $$(".vote-toggle button").forEach((b) => b.addEventListener("click", () => {
@@ -552,7 +552,7 @@
         const r = await fetch(C.marque.formulaire + "?action=votes");
         const j = await r.json();
         if (!j.ok || !j.coloris) throw new Error();
-        /* un vote peut contenir 2 coloris (« sunrise,ocean ») : on compte chaque coloris,
+        /* un vote peut contenir jusqu'à 3 coloris (« sunrise,ocean ») : on compte chaque coloris,
            et le pourcentage est calculé sur le nombre de votants */
         const compte = {};
         Object.entries(j.coloris).forEach(([cle, n]) => String(cle).split(",").forEach((id) => {
@@ -578,7 +578,7 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = $(".form-msg", form);
-      if (!choix.length) { msg.textContent = "Choisis d'abord 1 ou 2 coloris 👆"; grid.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (!choix.length) { msg.textContent = "Choisis d'abord 1 à 3 coloris 👆"; grid.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
       if (!form.tshirt.value) { msg.textContent = "Dis-moi aussi la couleur de t-shirt que tu préfères."; return; }
       const noms = choix.map((id) => V.coloris.find((c) => c.id === id).nom).join(" + ");
       const ok = await envoyer(form, { _subject: `Vote · ${noms} · t-shirt ${form.tshirt.value}`, type: "Vote", coloris: choix.join(",") }, "");

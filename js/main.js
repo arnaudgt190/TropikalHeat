@@ -436,7 +436,7 @@
       btnPre.classList.add("ghost");
       btnPre.textContent = "Précommander, je paierai plus tard";
       $("#po-titre").textContent = "Je commande";
-      $("#po-intro").textContent = "Paie maintenant par carte en toute sécurité, ou précommande et règle plus tard. Les pièces partent aux premiers qui règlent.";
+      $("#po-intro").textContent = "Paie maintenant par carte en toute sécurité, ou précommande et règle plus tard : ton t-shirt part à l'impression dès réception du paiement.";
       $("#pay-note").hidden = false;
       const majPay = () => { btnPay.textContent = `Payer ${euros(totalFinal())} par carte`; };
       majPay();

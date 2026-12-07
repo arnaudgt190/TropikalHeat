@@ -37,13 +37,13 @@ window.CONTENT = {
     stock: 50,
     /* Une ligne par t-shirt : nom, photo du carrousel et prix.
        Change le prix des versions dégradées ici si besoin. */
-    /* Prix de lancement : valable pour les N premières pièces précommandées
-       (le compteur lit les précommandes du Google Sheet). actif: false pour l'arrêter. */
-    lancement: { actif: false, pieces: 20 },
+    /* Prix de lancement : valable jusqu'à la date « jusquau » incluse (heure de Guadeloupe).
+       actif: false pour l'arrêter. Sans date, il vaut pour les N premières pièces (pieces). */
+    lancement: { actif: true, jusquau: "2026-12-15", pieces: 0 },
     /* Pack : remise automatique dans le panier dès 2 pièces.
        remiseParPiece € de moins pour chaque pièce à partir de la 2e, plafonnée à max € par commande.
        Mets actif: false pour la désactiver. */
-    pack: { actif: true, remiseParPiece: 5, max: 10 },
+    pack: { actif: true, remiseParPiece: 5, max: 10, horsLancement: true },  /* horsLancement : pas de pack pendant le prix de lancement */
     /* Coloris : le design (encre). Chaque coloris existe sur t-shirt noir et blanc. */
     coloris: [
       { id: "sunrise",  nom: "Sunrise",  detail: "dégradé rose → orange", vedette: true, pastille: "linear-gradient(135deg, #e5175f, #f2484a 50%, #ff9a1f)" },
@@ -55,16 +55,16 @@ window.CONTENT = {
     /* Production : tout est imprimé à la demande (texte affiché sous les coloris) */
     production: "🕐 Imprimé à la demande en Guadeloupe, dès réception du paiement. Expédié sous 2 à 3 semaines.",
     variantes: [
-      { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "39,99 €", prixLancement: "39,99 €" },
-      { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "39,99 €", prixLancement: "39,99 €" },
-      { id: "noir-ocean",    coloris: "ocean",    tshirt: "noir",  nom: "Ocean · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-ocean.webp",       prix: "39,99 €", prixLancement: "39,99 €" },
-      { id: "blanc-ocean",   coloris: "ocean",    tshirt: "blanc", nom: "Ocean · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-ocean.webp",      prix: "39,99 €", prixLancement: "39,99 €" },
-      { id: "noir-mangrove", coloris: "mangrove", tshirt: "noir",  nom: "Mangrove · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-mangrove.webp",    prix: "39,99 €", prixLancement: "39,99 €" },
-      { id: "blanc-mangrove",coloris: "mangrove", tshirt: "blanc", nom: "Mangrove · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-mangrove.webp",   prix: "39,99 €", prixLancement: "39,99 €" },
-      { id: "noir-sable",    coloris: "sable",    tshirt: "noir",  nom: "Sable · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-sable.webp",       prix: "39,99 €", prixLancement: "39,99 €" },
-      { id: "blanc-sable",   coloris: "sable",    tshirt: "blanc", nom: "Sable · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-sable.webp",      prix: "39,99 €", prixLancement: "39,99 €" },
-      { id: "noir",          coloris: "classic",  tshirt: "noir",  nom: "Classic · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-basique.webp",     prix: "34,99 €", prixLancement: "34,99 €" },
-      { id: "blanc",         coloris: "classic",  tshirt: "blanc", nom: "Classic · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-basique.webp",    prix: "34,99 €", prixLancement: "34,99 €" }
+      { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "noir-ocean",    coloris: "ocean",    tshirt: "noir",  nom: "Ocean · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-ocean.webp",       prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "blanc-ocean",   coloris: "ocean",    tshirt: "blanc", nom: "Ocean · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-ocean.webp",      prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "noir-mangrove", coloris: "mangrove", tshirt: "noir",  nom: "Mangrove · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-mangrove.webp",    prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "blanc-mangrove",coloris: "mangrove", tshirt: "blanc", nom: "Mangrove · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-mangrove.webp",   prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "noir-sable",    coloris: "sable",    tshirt: "noir",  nom: "Sable · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-sable.webp",       prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "blanc-sable",   coloris: "sable",    tshirt: "blanc", nom: "Sable · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-sable.webp",      prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "noir",          coloris: "classic",  tshirt: "noir",  nom: "Classic · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-basique.webp",     prix: "34,99 €", prixLancement: "29,99 €" },
+      { id: "blanc",         coloris: "classic",  tshirt: "blanc", nom: "Classic · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-basique.webp",    prix: "34,99 €", prixLancement: "29,99 €" }
     ],
     /* Bandeau de la Boutique (le message du prix de lancement s'ajoute devant) */
     bandeauBoutique: ["Feel the heat", "Précommande ouverte"],
@@ -76,6 +76,7 @@ window.CONTENT = {
        Les distances (km) sont des estimations par la route : corrige-les si besoin. */
     livraison: {
       gratuitSousKm: 20,
+      offerteLancement: true,   /* livraison offerte partout pendant le prix de lancement */
       prixParTranche: 3,
       trancheKm: 10,
       communes: [

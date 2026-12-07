@@ -635,3 +635,6 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 .sw-badge.sw-phare { color: #000; border: 0; background: linear-gradient(135deg, #e5175f, #f2484a 50%, #ff9a1f); }
 .demande-note { margin: 0.9rem 0 0; padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; line-height: 1.45; color: #d7d2ca; background: rgba(79, 214, 245, 0.07); border: 1px solid rgba(79, 214, 245, 0.25); }
 .sw-badge.sw-fav { color: #ffd76a; border-color: rgba(255, 215, 106, 0.45); }
+
+/* une ligne du panier masquée reste masquée (ex. remise pack à 0) */
+.cart-line[hidden] { display: none; }

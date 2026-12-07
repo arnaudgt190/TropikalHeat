@@ -39,7 +39,7 @@ window.CONTENT = {
        Change le prix des versions dégradées ici si besoin. */
     /* Prix de lancement : valable jusqu'à la date « jusquau » incluse (heure de Guadeloupe).
        actif: false pour l'arrêter. Sans date, il vaut pour les N premières pièces (pieces). */
-    lancement: { actif: true, jusquau: "2026-12-15", pieces: 0 },
+    lancement: { actif: true, jusquau: "2026-12-31", pieces: 0 },
     /* Pack : remise automatique dans le panier dès 2 pièces.
        remiseParPiece € de moins pour chaque pièce à partir de la 2e, plafonnée à max € par commande.
        Mets actif: false pour la désactiver. */
@@ -53,7 +53,7 @@ window.CONTENT = {
       { id: "classic",  nom: "Classic",  detail: "une seule couleur", pastille: "linear-gradient(135deg, #0b0b0b 50%, #f4f1ec 50%)" }
     ],
     /* Production : tout est imprimé à la demande (texte affiché sous les coloris) */
-    production: "🕐 Imprimé à la demande en Guadeloupe, dès réception du paiement. Expédié sous 2 à 3 semaines.",
+    production: "🔥 Chaque t-shirt est imprimé à la demande en Guadeloupe : zéro gaspillage, une pièce faite pour toi. Livraison sous 3 semaines max.",
     variantes: [
       { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "39,99 €", prixLancement: "34,99 €" },
       { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "39,99 €", prixLancement: "34,99 €" },

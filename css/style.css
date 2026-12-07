@@ -638,3 +638,13 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 
 /* une ligne du panier masquée reste masquée (ex. remise pack à 0) */
 .cart-line[hidden] { display: none; }
+
+/* bouton « Payer par carte » pendant l'ouverture de Stripe */
+.is-loading { cursor: progress; opacity: 1 !important; }
+.is-loading::before {
+  content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .6em; vertical-align: -.15em;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: th-spin .7s linear infinite;
+}
+@keyframes th-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .is-loading::before { animation-duration: 2s; } }

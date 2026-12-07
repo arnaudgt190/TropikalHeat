@@ -450,7 +450,9 @@
       if (!po.checkValidity()) { msg.textContent = "Il manque une info : vérifie les champs."; po.reportValidity(); return; }
       if (Date.now() - OUVERTURE < 3000) return;
       btnPay.disabled = btnPre.disabled = true;
-      msg.textContent = "Ouverture du paiement sécurisé…";
+      btnPay.classList.add("is-loading");
+      btnPay.textContent = "Préparation du paiement…";
+      msg.textContent = "Préparation de ton paiement sécurisé, merci de patienter quelques secondes sans fermer la page.";
       const d = new URLSearchParams(new FormData(po));
       d.append("type", "Paiement");
       d.append("panier", JSON.stringify(panier.map((l) => ({ id: l.id, taille: l.taille, qte: l.qte }))));
@@ -462,6 +464,8 @@
         throw new Error(j.erreur || "erreur");
       } catch (err) {
         btnPay.disabled = btnPre.disabled = false;
+        btnPay.classList.remove("is-loading");
+        btnPay.textContent = `Payer ${euros(totalFinal())} par carte`;
         msg.textContent = "Le paiement en ligne n'a pas pu s'ouvrir. Réessaie dans un instant, ou choisis « Précommander » : je te recontacte pour le paiement.";
       }
     };

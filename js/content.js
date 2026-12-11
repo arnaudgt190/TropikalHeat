@@ -126,7 +126,7 @@ window.CONTENT = {
       /* Colle ici ton lien de paiement Stripe ou SumUp quand il est prêt.
          Tant qu'il est vide, le bouton ouvre le petit formulaire de précommande. */
       lienPaiement: "",
-      merci: "Merci ! Ta précommande est bien reçue 🔥 Je te recontacte très vite pour le paiement et la livraison. Ta pièce est à toi dès réception du paiement."
+      merci: "Merci ! Ta précommande est bien reçue 🔥 Tu vas recevoir un mail avec un bouton « Payer ma commande » : règle-la par carte quand tu es prêt(e), ton prix est réservé. Ta pièce part à l'impression dès réception du paiement."
     }
   },
 

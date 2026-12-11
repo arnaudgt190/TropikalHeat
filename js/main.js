@@ -547,6 +547,8 @@
         prix: euros(sousTotal()) + (enLancement ? " (prix de lancement)" : "") + (remisePack(n) ? ` · remise pack −${euros(remisePack(n))}` : "") +
           (ami ? ` · code ami ${ami.code} −${euros(remiseAmi())}` : ""),
         code: ami ? ami.code : "",
+        panier: JSON.stringify(panier.map((l) => ({ id: l.id, taille: l.taille, qte: l.qte }))),
+        commune: sel.value,
         livraison: `${ship.nom} : ${ship.prix ? euros(ship.prix) : "gratuite"}`,
         total: euros(totalFinal())
       }, E.precommande.merci);
@@ -579,6 +581,57 @@
       else texte.textContent = attente;
     };
     if (id) verifier(0); else texte.textContent = attente;
+  }
+
+  /* ---------- Page Payer ma commande (lien reçu par mail après une précommande) ---------- */
+  if (page === "payer") {
+    const q = new URLSearchParams(location.search), l = q.get("l") || "", t = q.get("t") || "";
+    const titre = $("#payer-titre"), texte = $("#payer-texte"), boite = $("#payer-box"), btn = $("#payer-btn"), msg = $("#payer-msg");
+    const ligne = (k, v, cls) => `<p class="cart-line${cls ? " " + cls : ""}"><span>${k}</span><span>${v}</span></p>`;
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const charger = async () => {
+      if (!/^[0-9]+$/.test(l) || !t) { titre.textContent = "Lien incomplet"; texte.textContent = "Ouvre le bouton « Payer ma commande » directement depuis ton mail de précommande. Un souci ? Écris-moi."; return; }
+      try {
+        const r = await fetch(`${C.marque.formulaire}?action=commande&l=${encodeURIComponent(l)}&t=${encodeURIComponent(t)}`);
+        const j = await r.json();
+        if (!j.ok) { titre.textContent = "Lien invalide"; texte.textContent = "Ce lien de paiement ne fonctionne pas. Utilise le bouton de ton mail de précommande, ou écris-moi et je te renvoie le bon lien."; return; }
+        if (j.paye) { titre.textContent = `C'est déjà réglé${j.prenom ? ", " + j.prenom : ""} 🔥`; texte.textContent = "Ta commande est payée : je te recontacte pour la livraison en main propre. Merci !"; return; }
+        if (j.annulee) { titre.textContent = "Commande annulée"; texte.textContent = "Cette précommande a été annulée. Tu peux repasser commande sur la boutique quand tu veux."; return; }
+        titre.textContent = `Ta commande${j.prenom ? ", " + j.prenom : ""}`;
+        texte.textContent = "Ton prix est réservé. Règle-la par carte en toute sécurité : ton t-shirt part à l'impression dès réception du paiement.";
+        $("#payer-lignes").innerHTML =
+          j.lignes.map((x) => ligne(`${x.qte} × ${esc(x.nom)}`, esc(x.montant))).join("") +
+          (j.remise ? ligne("🔥 Remise pack", esc(j.remise), "cart-pack") : "") +
+          (j.remiseAmi ? ligne(`🎟️ Code ami ${esc(j.code)} · −${esc(j.pct)} %`, esc(j.remiseAmi), "cart-pack") : "") +
+          ligne(esc(j.livraison.split(" : ")[0]), esc(j.livraison.split(" : ")[1] || ""));
+        $("#payer-total").textContent = j.total;
+        if (j.enLancement) $("#payer-lct").hidden = false;
+        btn.textContent = `Payer ${j.total} par carte`;
+        boite.hidden = false;
+      } catch (err) {
+        titre.textContent = "Petit souci de connexion";
+        texte.textContent = "Impossible d'afficher ta commande pour l'instant. Réessaie dans un instant.";
+      }
+    };
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      btn.classList.add("is-loading");
+      btn.textContent = "Préparation du paiement…";
+      msg.textContent = "Préparation de ton paiement sécurisé, merci de patienter quelques secondes sans fermer la page.";
+      try {
+        const r = await fetch(C.marque.formulaire, { method: "POST", body: new URLSearchParams({ type: "PayerPrecommande", l, t }) });
+        const j = await r.json();
+        if (j.ok && j.url) { location.href = j.url; return; }
+        if (j.erreur === "deja_paye") { location.reload(); return; }
+        throw new Error(j.erreur || "erreur");
+      } catch (err) {
+        btn.disabled = false;
+        btn.classList.remove("is-loading");
+        btn.textContent = `Payer ${$("#payer-total").textContent} par carte`;
+        msg.textContent = "Le paiement n'a pas pu s'ouvrir. Réessaie dans un instant, ou écris-moi.";
+      }
+    });
+    charger();
   }
 
   /* ---------- Page Sondage des coloris ---------- */

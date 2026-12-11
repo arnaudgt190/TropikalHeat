@@ -453,7 +453,7 @@
       msgCode.className = "promo-msg";
       msgCode.textContent = "Vérification…";
       try {
-        const r = await fetch(`${C.marque.formulaire}?action=code&c=${encodeURIComponent(code)}`);
+        const r = await fetch(`${C.marque.formulaire}?action=code&code=${encodeURIComponent(code)}`);
         const j = await r.json();
         if (j.valide) {
           ami = { code: j.code, prenom: j.prenom };

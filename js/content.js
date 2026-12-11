@@ -150,7 +150,7 @@ window.CONTENT = {
     titre: "Sois prévenu de la sortie",
     texte: "Laisse ton prénom et ton email : tu seras le premier informé de l'ouverture des ventes, des prochaines éditions et des drops.",
     bouton: "Je m'inscris",
-    merci: "C'est noté ! Tu seras parmi les premiers prévenus.",
+    merci: "C'est noté ! Tu seras parmi les premiers prévenus. Un mail de bienvenue t'attend dans ta boîte 📬",
     mentions: "En t'inscrivant, tu acceptes de recevoir les emails de Tropikal Heat. Tu peux te désinscrire à tout moment."
   },
 

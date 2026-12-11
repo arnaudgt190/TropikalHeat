@@ -215,6 +215,14 @@
     sauverPanier();
   };
   majBadge();
+  /* Code ami : un lien partagé (…?code=KEVIN-TH) garde le code pour le panier */
+  const CLE_CODE = "th-code-ami";
+  const PR = E.parrainage || {};
+  try {
+    const c = new URLSearchParams(location.search).get("code");
+    if (PR.actif && c && /^[A-Za-z0-9-]{2,24}$/.test(c)) localStorage.setItem(CLE_CODE, c.toUpperCase());
+  } catch (err) { /* navigation privée stricte */ }
+
   /* le panier se met à jour si un autre onglet du site le modifie */
   window.addEventListener("storage", (e) => { if (e.key === CLE) { panier = lirePanier(); majBadge(); document.dispatchEvent(new CustomEvent("panier:maj")); } });
 
@@ -354,7 +362,9 @@
     const sousTotal = () => panier.reduce((s, l) => s + prixDe(variante(l.id)) * l.qte, 0);
     const PACK = E.pack || {};
     const remisePack = (n) => packActif() && n >= 2 ? Math.min(PACK.remiseParPiece * (n - 1), PACK.max || Infinity) : 0;
-    const totalFinal = () => sousTotal() - remisePack(nbArticles()) + ship.prix;
+    let ami = null;   /* { code, prenom } une fois le code vérifié par le script */
+    const remiseAmi = () => ami ? Math.round((sousTotal() - remisePack(nbArticles())) * (PR.remise || 0)) / 100 : 0;
+    const totalFinal = () => sousTotal() - remisePack(nbArticles()) - remiseAmi() + ship.prix;
 
     const dessiner = () => {
       const n = nbArticles();
@@ -404,6 +414,9 @@
       const enPlus = remisePack(n + 1) - remise;
       ph.hidden = !packActif() || !enPlus;
       if (enPlus) ph.textContent = n === 1 ? `Ajoute une 2e pièce et économise ${euros(enPlus)} 🔥` : `Encore 1 pièce et tu économises ${euros(enPlus)} de plus`;
+      const cl = $("#code-line");
+      cl.hidden = !ami;
+      if (ami) { $("#code-label").textContent = `🎟️ Code ami · ${ami.prenom} · −${PR.remise} %`; roll($("#code-amount"), "−" + euros(remiseAmi())); }
       $("#cart-count-title").textContent = `${n} article${pluriel(n)}`;
       $("#ship-note").textContent = ship.detail ? `${ship.detail} · ${ship.prix ? "frais " + euros(ship.prix) : "livraison offerte"}` : "";
       roll($("#total"), euros(totalFinal()));
@@ -425,6 +438,54 @@
     document.addEventListener("panier:maj", dessiner);
     dessiner();
 
+    /* ----- Code ami : vérifié par le script Google (le navigateur ne décide jamais de la remise) ----- */
+    const champ = $("#code-ami"), btnCode = $("#code-ok"), msgCode = $("#code-msg");
+    const majCode = () => {
+      btnCode.textContent = ami ? "Retirer" : "Appliquer";
+      champ.readOnly = !!ami;
+      dessiner();
+      document.dispatchEvent(new CustomEvent("code:maj"));
+    };
+    const verifierCode = async (code, discret) => {
+      code = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (!code) { msgCode.textContent = "Entre le code qu'un ami t'a donné."; return; }
+      btnCode.disabled = true;
+      msgCode.className = "promo-msg";
+      msgCode.textContent = "Vérification…";
+      try {
+        const r = await fetch(`${C.marque.formulaire}?action=code&c=${encodeURIComponent(code)}`);
+        const j = await r.json();
+        if (j.valide) {
+          ami = { code: j.code, prenom: j.prenom };
+          champ.value = j.code;
+          msgCode.className = "promo-msg ok";
+          msgCode.textContent = `✅ Code de ${j.prenom} : −${PR.remise} % sur ta commande`;
+          try { localStorage.setItem(CLE_CODE, j.code); } catch (err) { /* rien */ }
+        } else {
+          ami = null;
+          msgCode.className = "promo-msg ko";
+          msgCode.textContent = discret ? "" : "Ce code n'existe pas ou n'est plus actif. Vérifie l'orthographe 😉";
+          try { localStorage.removeItem(CLE_CODE); } catch (err) { /* rien */ }
+        }
+      } catch (err) {
+        msgCode.className = "promo-msg ko";
+        msgCode.textContent = discret ? "" : "Impossible de vérifier le code pour l'instant, réessaie dans un instant.";
+      }
+      btnCode.disabled = false;
+      majCode();
+    };
+    if (PR.actif && C.marque.formulaire) {
+      $("#promo").hidden = false;
+      btnCode.addEventListener("click", () => {
+        if (ami) { ami = null; champ.value = ""; msgCode.textContent = ""; try { localStorage.removeItem(CLE_CODE); } catch (err) { /* rien */ } majCode(); return; }
+        verifierCode(champ.value);
+      });
+      champ.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if (!ami) verifierCode(champ.value); } });
+      let garde = "";
+      try { garde = localStorage.getItem(CLE_CODE) || ""; } catch (err) { /* rien */ }
+      if (garde && nbArticles()) { champ.value = garde; verifierCode(garde, true); }
+    }
+
     const po = $("#po-form");
     const PAY = !!C.marque.paiementEnLigne && !!C.marque.formulaire;
     const btnPay = $("#btn-payer"), btnPre = $("#btn-precommande");
@@ -440,7 +501,7 @@
       $("#pay-note").hidden = false;
       const majPay = () => { btnPay.textContent = `Payer ${euros(totalFinal())} par carte`; };
       majPay();
-      ["panier:maj", "lancement:maj"].forEach((ev) => document.addEventListener(ev, majPay));
+      ["panier:maj", "lancement:maj", "code:maj"].forEach((ev) => document.addEventListener(ev, majPay));
       liste.addEventListener("click", () => setTimeout(majPay));
       sel.addEventListener("change", majPay);
       if (new URLSearchParams(location.search).get("annule")) $("#pay-cancel").hidden = false;
@@ -457,6 +518,7 @@
       d.append("type", "Paiement");
       d.append("panier", JSON.stringify(panier.map((l) => ({ id: l.id, taille: l.taille, qte: l.qte }))));
       d.append("commune", sel.value);
+      d.append("code", ami ? ami.code : "");
       try {
         const r = await fetch(C.marque.formulaire, { method: "POST", body: d });
         const j = await r.json();
@@ -482,7 +544,9 @@
         modele: lignes.join("\n"),
         taille: panier.map((l) => `${l.qte}×${l.taille}`).join(", "),
         pieces: n,
-        prix: euros(sousTotal()) + (enLancement ? " (prix de lancement)" : "") + (remisePack(n) ? ` · remise pack −${euros(remisePack(n))}` : ""),
+        prix: euros(sousTotal()) + (enLancement ? " (prix de lancement)" : "") + (remisePack(n) ? ` · remise pack −${euros(remisePack(n))}` : "") +
+          (ami ? ` · code ami ${ami.code} −${euros(remiseAmi())}` : ""),
+        code: ami ? ami.code : "",
         livraison: `${ship.nom} : ${ship.prix ? euros(ship.prix) : "gratuite"}`,
         total: euros(totalFinal())
       }, E.precommande.merci);

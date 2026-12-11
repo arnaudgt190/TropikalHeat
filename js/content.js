@@ -44,6 +44,11 @@ window.CONTENT = {
        remiseParPiece € de moins pour chaque pièce à partir de la 2e, plafonnée à max € par commande.
        Mets actif: false pour la désactiver. */
     pack: { actif: true, remiseParPiece: 5, max: 10, horsLancement: true },  /* horsLancement : pas de pack pendant le prix de lancement */
+    /* Code ami (parrainage) : chaque proche a son code (ex. KEVIN-TH), créé dans l'onglet « Parrainage » du Google Sheet.
+       remise : % de réduction pour celui qui utilise le code, cumulable avec le prix de lancement.
+       cadeauToutes : 1 t-shirt offert au parrain toutes les N commandes payées avec son code.
+       Lien à partager : https://tropikalheat.com/karukera.html?code=KEVIN-TH (le code se met tout seul dans le panier). */
+    parrainage: { actif: true, remise: 10, cadeauToutes: 5 },
     /* Coloris : le design (encre). Chaque coloris existe sur t-shirt noir et blanc. */
     coloris: [
       { id: "sunrise",  nom: "Sunrise",  detail: "dégradé rose → orange", vedette: true, pastille: "linear-gradient(135deg, #e5175f, #f2484a 50%, #ff9a1f)" },

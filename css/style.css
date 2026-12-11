@@ -648,3 +648,18 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 }
 @keyframes th-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .is-loading::before { animation-duration: 2s; } }
+
+/* ---------- Code ami (parrainage) ---------- */
+.promo { margin: 0.4rem 0 0.2rem; }
+.promo .opt-label { margin-top: 1.2rem; }
+.promo-row { display: flex; gap: 8px; max-width: 460px; }
+.promo-row input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid #333; background: #0b0b0b; color: var(--blanc, #f4f1ec); font: 600 0.95rem/1 var(--label); letter-spacing: 0.12em; text-transform: uppercase; }
+.promo-row input::placeholder { color: #6f6a63; letter-spacing: 0.08em; }
+.promo-row input:focus { outline: none; border-color: var(--mangue); }
+.promo-row input[readonly] { border-color: rgba(255,154,31,.6); color: var(--mangue); }
+.promo-btn { padding: 0 18px; border-radius: 12px; border: 1px solid var(--mangue); background: transparent; color: var(--mangue); font: 600 0.8rem/1 var(--label); letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+.promo-btn:hover { background: rgba(255,154,31,.1); }
+.promo-btn:disabled { opacity: .5; cursor: wait; }
+.promo-msg { margin: 8px 0 0; min-height: 1.2em; font-size: .88rem; color: var(--gris); }
+.promo-msg.ok { color: #7fe3a0; }
+.promo-msg.ko { color: #ff8a7a; }

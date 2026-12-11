@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261207d">
+<link rel="stylesheet" href="css/style.css?v=20261211a">
 </head>
 <body data-page="panier">
 <header id="header"></header>
@@ -50,6 +50,15 @@
     <p class="cart-line"><span>Sous-total</span><span id="subtotal"></span></p>
     <p class="cart-line cart-pack" id="pack-line" hidden><span id="pack-label">🔥 Remise pack</span><span id="pack-amount"></span></p>
     <p class="pack-hint" id="pack-hint" hidden></p>
+    <div class="promo" id="promo" hidden>
+      <label class="opt-label" for="code-ami">Code ami 🎟️</label>
+      <div class="promo-row">
+        <input id="code-ami" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex. KEVIN-TH">
+        <button type="button" class="promo-btn" id="code-ok">Appliquer</button>
+      </div>
+      <p class="promo-msg" id="code-msg" role="status" aria-live="polite"></p>
+    </div>
+    <p class="cart-line cart-pack" id="code-line" hidden><span id="code-label"></span><span id="code-amount"></span></p>
     <label class="opt-label" for="shipping">Livraison</label>
     <div class="select-wrap"><select id="shipping"></select></div>
     <p class="ship-note" id="ship-note"></p>
@@ -74,7 +83,7 @@
 </div>
 </main>
 <footer id="footer"></footer>
-<script src="js/content.js?v=20261207d"></script>
-<script src="js/main.js?v=20261207d"></script>
+<script src="js/content.js?v=20261211a"></script>
+<script src="js/main.js?v=20261211a"></script>
 </body>
 </html>

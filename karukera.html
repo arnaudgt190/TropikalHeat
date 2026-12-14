@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261213b">
+<link rel="stylesheet" href="css/style.css?v=20261214a">
 </head>
 <body data-page="edition">
 <header id="header"></header>
@@ -60,7 +60,7 @@
     <p class="opt-label" id="lbl-tshirt">T-shirt</p>
     <div id="tshirts" role="group" aria-labelledby="lbl-tshirt"></div>
 
-    <p class="opt-label" id="lbl-size">Taille</p>
+    <p class="opt-label" id="lbl-size">Taille <a class="lien-guide" href="#guide-des-tailles">📏 Guide des tailles</a></p>
     <div id="sizes" role="group" aria-labelledby="lbl-size"></div>
 
     <button class="btn add-btn" id="add-to-cart" type="button">Ajouter au panier</button>
@@ -78,6 +78,34 @@
     <ul class="details" data-list="edition.details"><template><li data-f="x"></li></template></ul>
   </div>
 
+  <section class="guide-tailles" id="guide-des-tailles" aria-labelledby="guide-titre">
+    <h2 class="faq-titre" id="guide-titre">Guide des tailles</h2>
+    <p class="guide-sous">Coupe unisexe · mesures à plat, en centimètres</p>
+    <div class="guide-tableau">
+      <table>
+        <thead><tr><th>Taille</th><th>Largeur <span>(aisselle à aisselle)</span></th><th>Longueur totale</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>50</td><td>70</td></tr>
+          <tr><td>M</td><td>53</td><td>72</td></tr>
+          <tr><td>L</td><td>56</td><td>74</td></tr>
+          <tr><td>XL</td><td>59</td><td>76</td></tr>
+          <tr><td>XXL</td><td>62</td><td>78</td></tr>
+          <tr><td>3XL</td><td>65</td><td>80</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="guide-note">Tolérance de ± 1 à 2 cm selon les pièces.</p>
+    <h3>Comment trouver ta taille ?</h3>
+    <ol>
+      <li>Prends un t-shirt que tu portes souvent et qui te va bien.</li>
+      <li>Pose-le bien à plat, sans le tirer.</li>
+      <li><b>Largeur :</b> mesure d'une aisselle à l'autre.</li>
+      <li><b>Longueur :</b> mesure du haut de l'épaule (au niveau du col) jusqu'en bas.</li>
+      <li>Compare avec le tableau et choisis la taille la plus proche.</li>
+    </ol>
+    <p class="guide-encadre">🔥 <b>Tu hésites entre deux tailles ?</b> Prends ta taille habituelle pour une coupe classique, ou une taille au-dessus pour un style plus large, façon streetwear.</p>
+  </section>
+
   <section class="faq-wrap" aria-labelledby="faq-titre">
     <h2 class="faq-titre" id="faq-titre">Questions fréquentes</h2>
     <div class="faq" id="faq"></div>
@@ -85,7 +113,7 @@
 </div>
 </main>
 <footer id="footer"></footer>
-<script src="js/content.js?v=20261214a"></script>
+<script src="js/content.js?v=20261214b"></script>
 <script src="js/main.js?v=20261214a"></script>
 </body>
 </html>

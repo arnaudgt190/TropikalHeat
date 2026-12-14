@@ -719,3 +719,21 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
   .grille-coloris::-webkit-scrollbar { display: none; }
   .gc-card { flex: 0 0 62%; scroll-snap-align: start; }
 }
+
+/* ---------- Guide des tailles (page Boutique) ---------- */
+@media (max-width: 420px) { #sizes { gap: 6px; } #sizes button { min-width: 0; padding-inline: 0; flex: 1 1 0; } }
+.lien-guide { margin-left: .8em; font-family: var(--body); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--mangue); text-decoration: underline; text-underline-offset: 3px; }
+.guide-tailles { margin: clamp(50px, 8vw, 90px) 0 0; scroll-margin-top: 90px; }
+.guide-sous { color: var(--gris); letter-spacing: .12em; text-transform: uppercase; font: 400 .8rem/1.4 var(--label); margin: -.4rem 0 1rem; }
+.guide-tableau { overflow-x: auto; }
+.guide-tailles table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; font-family: var(--label); font-size: 1.02rem; }
+.guide-tailles thead { background: linear-gradient(90deg, var(--hibiscus), var(--corail), var(--mangue)); }
+.guide-tailles th:first-child { width: 24%; }
+.guide-tailles th { color: #000; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 11px 8px; }
+.guide-tailles th span { display: block; font-weight: 400; font-size: .75rem; text-transform: none; letter-spacing: 0; }
+.guide-tailles td { padding: 11px 8px; border-bottom: 1px solid #222; }
+.guide-tailles td:first-child { font-weight: 600; color: var(--mangue); }
+.guide-note { font-size: .8rem; color: var(--gris); text-align: center; margin: .6rem 0 0; }
+.guide-tailles h3 { font: 600 1rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--corail); margin: 2rem 0 .7rem; }
+.guide-tailles ol { line-height: 1.7; padding-left: 1.3rem; margin: 0; }
+.guide-encadre { border: 1px solid var(--hibiscus); border-radius: 10px; padding: 14px 18px; margin: 1.6rem 0 0; line-height: 1.6; }

@@ -459,7 +459,18 @@
     const PACK = E.pack || {};
     const remisePack = (n) => packActif() && n >= 2 ? Math.min(PACK.remiseParPiece * (n - 1), PACK.max || Infinity) : 0;
     let ami = null;   /* { code, prenom } une fois le code vérifié par le script */
-    const remiseAmi = () => ami ? Math.round((sousTotal() - remisePack(nbArticles())) * (PR.remise || 0)) / 100 : 0;
+    /* Code ami : seulement sur les coloris qui ne sont pas dans parrainage.exclus (ex. Classic).
+       La remise pack éventuelle est répartie au prorata, exactement comme dans le script Google. */
+    const exclus = PR.exclus || [];
+    const eligible = (v) => v && exclus.indexOf(v.coloris) < 0;
+    const sousTotalAmi = () => panier.reduce((s, l) => s + (eligible(variante(l.id)) ? prixDe(variante(l.id)) * l.qte : 0), 0);
+    const remiseAmi = () => {
+      if (!ami) return 0;
+      const st = sousTotal(), base = sousTotalAmi();
+      if (!st || !base) return 0;
+      const pack = remisePack(nbArticles()) * base / st;
+      return Math.round((base - pack) * (PR.remise || 0)) / 100;
+    };
     const totalFinal = () => sousTotal() - remisePack(nbArticles()) - remiseAmi() + ship.prix;
 
     const dessiner = () => {
@@ -512,7 +523,12 @@
       if (enPlus) ph.textContent = n === 1 ? `Ajoute une 2e pièce et économise ${euros(enPlus)} 🔥` : `Encore 1 pièce et tu économises ${euros(enPlus)} de plus`;
       const cl = $("#code-line");
       cl.hidden = !ami;
-      if (ami) { $("#code-label").textContent = `🎟️ Code ami · ${ami.prenom} · −${PR.remise} %`; roll($("#code-amount"), "−" + euros(remiseAmi())); }
+      if (ami) { $("#code-label").textContent = `🎟️ Code ami · ${ami.prenom} · −${PR.remise} %${exclus.length ? " sur les coloris dégradés" : ""}`; roll($("#code-amount"), "−" + euros(remiseAmi())); }
+      if (ami && exclus.length) {
+        const mc = $("#code-msg");
+        mc.className = "promo-msg " + (sousTotalAmi() ? "ok" : "ko");
+        mc.textContent = sousTotalAmi() ? `✅ Code de ${ami.prenom} : −${PR.remise} % sur les coloris dégradés` : `Le code de ${ami.prenom} s'applique aux coloris dégradés (Sunrise, Ocean, Mangrove, Sable) 😉`;
+      }
       $("#cart-count-title").textContent = `${n} article${pluriel(n)}`;
       $("#ship-note").textContent = ship.detail ? `${ship.detail} · ${ship.prix ? "frais " + euros(ship.prix) : "livraison offerte"}` : "";
       roll($("#total"), euros(totalFinal()));
@@ -555,7 +571,7 @@
           ami = { code: j.code, prenom: j.prenom };
           champ.value = j.code;
           msgCode.className = "promo-msg ok";
-          msgCode.textContent = `✅ Code de ${j.prenom} : −${PR.remise} % sur ta commande`;
+          msgCode.textContent = `✅ Code de ${j.prenom} : −${PR.remise} % ${(PR.exclus || []).length ? "sur les coloris dégradés" : "sur ta commande"}`;
           try { localStorage.setItem(CLE_CODE, j.code); } catch (err) { /* rien */ }
         } else {
           ami = null;

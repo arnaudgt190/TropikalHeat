@@ -56,7 +56,7 @@ window.CONTENT = {
        remise : % de réduction pour celui qui utilise le code, cumulable avec le prix de lancement.
        cadeauToutes : 1 t-shirt offert au parrain toutes les N commandes payées avec son code.
        Lien à partager : https://tropikalheat.com/karukera.html?code=KEVIN-TH (le code se met tout seul dans le panier). */
-    parrainage: { actif: true, remise: 10, cadeauToutes: 5 },
+    parrainage: { actif: true, remise: 10, cadeauToutes: 5, exclus: ["classic"] },  /* exclus : coloris sans code ami (le Classic) */
     /* Coloris : le design (encre). Chaque coloris existe sur t-shirt noir et blanc. */
     coloris: [
       { id: "sunrise",  nom: "Sunrise",  detail: "dégradé rose → orange", vedette: true, pastille: "linear-gradient(135deg, #e5175f, #f2484a 50%, #ff9a1f)" },
@@ -146,7 +146,7 @@ window.CONTENT = {
     { q: "Je peux changer d'avis ?", r: "Oui : tu as 14 jours après réception pour exercer ton droit de rétractation (détails dans les conditions de vente). Pour toute question sur une taille ou un échange, écris-moi." },
     { q: "Comment entretenir mon t-shirt ?", r: "Lave-le à l'envers (c'est aussi le conseil de mon imprimeur), à 30 °C maximum. Pas de sèche-linge : laisse-le sécher à l'air libre. Ne repasse jamais sur le design : si besoin, repasse le t-shirt à l'envers. Évite l'eau de Javel et les adoucissants agressifs. C'est comme ça que le visuel reste beau longtemps." },
     { q: "Le paiement est-il sécurisé ?", r: "Oui, le paiement par carte passe par Stripe (carte bancaire, Apple Pay, Google Pay). Je ne vois jamais tes données bancaires. Tu peux aussi précommander et régler plus tard avec le lien reçu par mail." },
-    { q: "C'est quoi un code ami ?", r: "Si un proche de la marque t'a donné son code (par exemple PRENOM-TH), entre-le dans le panier : tu as −10 % sur ta commande, en plus du prix de lancement." }
+    { q: "C'est quoi un code ami ?", r: "Si un proche de la marque t'a donné son code (par exemple PRENOM-TH), entre-le dans le panier : tu as −10 % sur les coloris dégradés (Sunrise, Ocean, Mangrove, Sable), en plus du prix de lancement. Le Classic n'est pas concerné." }
   ],
 
   univers: {

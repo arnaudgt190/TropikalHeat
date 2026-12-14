@@ -91,7 +91,15 @@
   });
 
   /* ---------- WhatsApp : lien direct + bouton flottant ---------- */
-  function lienWA() { return `https://wa.me/${C.marque.whatsapp}?text=${encodeURIComponent(C.marque.whatsappMessage || "")}`; }
+  /* « Bonjour » ou « Bonsoir » selon l'heure de Guadeloupe ({salut} dans whatsappMessage), recalculé au moment du clic */
+  function salut() {
+    const h = Number(parseInt(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "America/Guadeloupe" }).format(new Date()), 10));
+    return h >= 18 || h < 5 ? "Bonsoir" : "Bonjour";
+  }
+  function lienWA() { return `https://wa.me/${C.marque.whatsapp}?text=${encodeURIComponent((C.marque.whatsappMessage || "").replace(/\{salut\}/g, salut()))}`; }
+  /* l'heure peut changer pendant que la page reste ouverte : on remet le lien à jour juste avant le clic */
+  document.addEventListener("pointerdown", (e) => { const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]'); if (a && C.marque.whatsapp) a.href = lienWA(); }, true);
+  document.addEventListener("focusin", (e) => { const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]'); if (a && C.marque.whatsapp) a.href = lienWA(); });
   if (C.marque.whatsapp && page !== "payer") {
     const wa = document.createElement("a");
     wa.className = "wa-float";
@@ -99,7 +107,7 @@
     wa.target = "_blank";
     wa.rel = "noopener";
     wa.setAttribute("aria-label", "M'écrire sur WhatsApp");
-    wa.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11.1c0 2.4 1.1 4.5 2.9 6L5 21l4.1-1.9c.9.3 1.9.4 2.9.4 5 0 9-3.6 9-8.1S17 3 12 3zm-3.6 9.3a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm3.6 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm3.6 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z"/></svg><span>WhatsApp</span>`;
+    wa.innerHTML = `<img src="assets/whatsapp-glyph-blanc.svg" width="24" height="24" alt=""><span>WhatsApp</span>`;
     document.body.appendChild(wa);
   }
 

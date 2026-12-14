@@ -21,7 +21,7 @@ window.CONTENT = {
     /* Numéro WhatsApp au format international, sans + ni espaces (vide = pas de bouton WhatsApp) */
     whatsapp: "590690612582",
     whatsappAffiche: "+590 690 61 25 82",
-    whatsappMessage: "Bonjour Tropikal Heat ! "
+    whatsappMessage: "{salut}, j'ai une question : "   /* {salut} = Bonjour ou Bonsoir selon l'heure (Bonsoir à partir de 18 h) */
   },
 
     accueil: {

@@ -47,7 +47,7 @@ window.CONTENT = {
        Change le prix des versions dégradées ici si besoin. */
     /* Prix de lancement : valable jusqu'à la date « jusquau » incluse (heure de Guadeloupe).
        actif: false pour l'arrêter. Sans date, il vaut pour les N premières pièces (pieces). */
-    lancement: { actif: true, jusquau: "2026-12-31", pieces: 0 },
+    lancement: { actif: true, jusquau: "2027-01-31", afficherDate: false, pieces: 0 },  /* afficherDate: false → « pour une durée limitée » ; la date reste la fin automatique */
     /* Pack : remise automatique dans le panier dès 2 pièces.
        remiseParPiece € de moins pour chaque pièce à partir de la 2e, plafonnée à max € par commande.
        Mets actif: false pour la désactiver. */
@@ -66,7 +66,7 @@ window.CONTENT = {
       { id: "classic",  nom: "Classic",  detail: "une seule couleur", pastille: "linear-gradient(135deg, #0b0b0b 50%, #f4f1ec 50%)" }
     ],
     /* Production : tout est imprimé à la demande (texte affiché sous les coloris) */
-    production: "🔥 Chaque t-shirt est imprimé à la demande en Guadeloupe : zéro gaspillage, une pièce faite pour toi. Livraison sous 3 semaines max.",
+    production: "🔥 Chaque t-shirt est imprimé à la demande en Guadeloupe : zéro gaspillage, une pièce faite pour toi. Livraison dès le lancement de la collection, les premières précommandes en priorité.",
     variantes: [
       { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/mockups/sunrise-noir.webp",  prix: "39,99 €", prixLancement: "34,99 €" },
       { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/mockups/sunrise-blanc.webp", prix: "39,99 €", prixLancement: "34,99 €" },
@@ -140,7 +140,7 @@ window.CONTENT = {
 
   /* Questions fréquentes (page Boutique). {livraisonDetail} est remplacé automatiquement. */
   faq: [
-    { q: "Quand vais-je recevoir mon t-shirt ?", r: "Chaque t-shirt est imprimé à la demande en Guadeloupe dès réception du paiement. Je te le remets en main propre sous 3 semaines maximum, et je te contacte pour convenir du jour et du lieu." },
+    { q: "Quand vais-je recevoir mon t-shirt ?", r: "Chaque t-shirt est imprimé à la demande en Guadeloupe. Les livraisons démarrent dès le lancement de la collection, les premières précommandes en priorité. Je te contacte pour convenir du jour et du lieu de remise en main propre." },
     { q: "Comment se passe la livraison ?", r: "La remise se fait en main propre, en Guadeloupe uniquement pour l'instant. {livraisonDetail}." },
     { q: "Quelle taille choisir ?", r: "La coupe est unisexe, du S au XL. Prends ta taille habituelle pour un tombé classique, ou une taille au-dessus pour un look plus ample. Un doute ? Écris-moi, je te conseille." },
     { q: "Je peux changer d'avis ?", r: "Oui : tu as 14 jours après réception pour exercer ton droit de rétractation (détails dans les conditions de vente). Pour toute question sur une taille ou un échange, écris-moi." },

@@ -16,9 +16,9 @@
     const E0 = C.edition || {}, L = E0.livraison || {}, LC = E0.lancement || {};
     const fin = LC.jusquau ? new Date(LC.jusquau + "T23:59:59-04:00") : null;
     const offerte = !!L.offerteLancement && !!LC.actif && (!fin || Date.now() <= fin.getTime());
-    const date = fin ? fin.toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "America/Guadeloupe" }) : "";
+    const date = (fin && LC.afficherDate !== false) ? fin.toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "America/Guadeloupe" }) : "";
     const regle = `gratuite à moins de ${L.gratuitSousKm} km du Gosier (Pointe-à-Pitre, Les Abymes, Baie-Mahault, Sainte-Anne…), à partir de ${L.prixParTranche} € ailleurs en Guadeloupe`;
-    const court = offerte ? `Livraison offerte partout en Guadeloupe${date ? " jusqu'au " + date : ""}` : `Livraison gratuite à moins de ${L.gratuitSousKm} km du Gosier`;
+    const court = offerte ? `Livraison offerte partout en Guadeloupe${date ? " jusqu'au " + date : " pendant le lancement"}` : `Livraison gratuite à moins de ${L.gratuitSousKm} km du Gosier`;
     const detail = offerte ? `Livraison offerte partout en Guadeloupe${date ? " jusqu'au " + date : ""} (prix de lancement), puis ${regle}` : `Livraison ${regle}`;
     const remplace = (o) => {
       if (typeof o === "string") return o.replace(/\{livraison\}/g, court).replace(/\{livraisonDetail\}/g, detail);
@@ -166,6 +166,8 @@
   const finLct = LCT.jusquau ? new Date(LCT.jusquau + "T23:59:59-04:00") : null;
   let enLancement = !!LCT.actif && (!finLct || Date.now() <= finLct.getTime());
   const dateFinLct = finLct ? finLct.toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "America/Guadeloupe" }) : "";
+  /* afficherDate: false → on écrit « pour une durée limitée » au lieu de la date de fin */
+  const quandLct = LCT.afficherDate === false ? "pour une durée limitée" : "jusqu'au " + dateFinLct;
   const packActif = () => !!(E.pack || {}).actif && !(enLancement && (E.pack || {}).horsLancement);
   let restantes = null;
   const prixAffiche = (v) => (enLancement && v.prixLancement) ? v.prixLancement : v.prix;
@@ -185,7 +187,7 @@
     document.dispatchEvent(new CustomEvent("lancement:maj"));
   });
   const livOfferte = () => enLancement && (E.livraison || {}).offerteLancement;
-  const texteLancement = (apres) => finLct ? `<b>Prix de lancement</b> · jusqu'au ${dateFinLct}${apres ? ", puis " + apres : ""}${livOfferte() ? " · livraison offerte partout en Guadeloupe 🎁" : ""}` : `<b>Prix de lancement</b> · ${restantes === null
+  const texteLancement = (apres) => finLct ? `<b>Prix de lancement</b> · ${quandLct}${apres ? ", puis " + apres : ""}${livOfferte() ? " · livraison offerte partout en Guadeloupe 🎁" : ""}` : `<b>Prix de lancement</b> · ${restantes === null
     ? `réservé aux ${LCT.pieces} premières pièces payées`
     : `plus que ${restantes} pièce${pluriel(restantes)} à ce prix`}${apres ? ", puis " + apres : ""}`;
 
@@ -198,7 +200,7 @@
       marquee.innerHTML = mots.map((w) => `<span>${w}</span><i>✦</i>`).join("").repeat(6);
       marquee.style.animationDuration = mots.length * 12 + "s"; /* même vitesse quel que soit le nombre de messages */
     };
-    dessine(!enLancement ? "" : finLct ? `Prix de lancement · jusqu'au ${dateFinLct}${livOfferte() ? " · livraison offerte" : ""}` : `Prix de lancement · ${LCT.pieces} premières pièces`);
+    dessine(!enLancement ? "" : finLct ? `Prix de lancement · ${quandLct}${livOfferte() ? " · livraison offerte" : ""}` : `Prix de lancement · ${LCT.pieces} premières pièces`);
     restantesLancement.then((n) => {
       if (n === null) return;
       dessine(n > 0 ? `Prix de lancement · plus que ${n} pièce${pluriel(n)}` : "");

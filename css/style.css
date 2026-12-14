@@ -445,7 +445,7 @@ form.sent .form-msg { font-size: 1.05rem; }
 /* chiffres qui tournent dans le panier : alignement */
 #subtotal, .ci-price, .ci-qty { display: inline-flex; align-items: center; }
 #subtotal { font: 600 1.05rem/1 var(--label); letter-spacing: 0.02em; }
-.cart-line { align-items: center; }
+.cart-line { align-items: center; gap: 12px; }
 .cart[hidden], .cart-empty[hidden], .cart-box[hidden] { display: none; }
 
 /* ---------- Audit : espacements, accueil, contact ---------- */
@@ -591,6 +591,7 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 
 /* ---------- Remise pack ---------- */
 .cart-pack span:last-child { color: var(--mangue); font-weight: 600; }
+.cart-line span:last-child { white-space: nowrap; flex: none; }
 .pack-hint { margin: 6px 0 10px; padding: 9px 12px; border-radius: 10px; background: rgba(255,154,31,.08); border: 1px dashed rgba(255,154,31,.45); color: #ffcf8f; font-size: .88rem; }
 .pack-note { margin: 4px 0 14px; font-size: .9rem; color: #d7d2ca; }
 .pack-note b { background: var(--heat); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .08em; text-transform: uppercase; }

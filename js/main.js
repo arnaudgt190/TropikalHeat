@@ -523,7 +523,7 @@
       if (enPlus) ph.textContent = n === 1 ? `Ajoute une 2e pièce et économise ${euros(enPlus)} 🔥` : `Encore 1 pièce et tu économises ${euros(enPlus)} de plus`;
       const cl = $("#code-line");
       cl.hidden = !ami;
-      if (ami) { $("#code-label").textContent = `🎟️ Code ami · ${ami.prenom} · −${PR.remise} %${exclus.length ? " sur les coloris dégradés" : ""}`; roll($("#code-amount"), "−" + euros(remiseAmi())); }
+      if (ami) { $("#code-label").textContent = `🎟️ Code ami · ${ami.prenom} · −${PR.remise} %`; roll($("#code-amount"), "−" + euros(remiseAmi())); }
       if (ami && exclus.length) {
         const mc = $("#code-msg");
         mc.className = "promo-msg " + (sousTotalAmi() ? "ok" : "ko");

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261211c">
+<link rel="stylesheet" href="css/style.css?v=20261213b">
 </head>
 <body data-page="accueil">
 <header id="header"></header>
@@ -57,24 +57,7 @@
   <div class="wrap split">
     <div class="reveal">
     <div class="carousel" data-carousel role="region" aria-roledescription="carrousel" aria-label="Les t-shirts de l'édition KARUKERA">
-      <div class="car-track">
-        <figure class="car-slide" aria-roledescription="diapositive" aria-label="1 sur 4">
-          <img src="assets/lookbook/mockup-noir-TH-contour.webp" alt="T-shirt noir KARUKERA coloris Sunrise : monogramme TH et visuel du dos en dégradé rose et orange" width="1800" height="1005" loading="lazy">
-          <figcaption>Sunrise · t-shirt noir</figcaption>
-        </figure>
-        <figure class="car-slide" aria-roledescription="diapositive" aria-label="2 sur 4">
-          <img src="assets/lookbook/mockup-blanc-TH-contour.webp" alt="T-shirt blanc KARUKERA coloris Sunrise : monogramme TH et visuel du dos en dégradé rose et orange" width="1800" height="1005" loading="lazy">
-          <figcaption>Sunrise · t-shirt blanc</figcaption>
-        </figure>
-        <figure class="car-slide" aria-roledescription="diapositive" aria-label="3 sur 4">
-          <img src="assets/lookbook/mockup-noir-basique.webp" alt="T-shirt noir KARUKERA coloris Classic : monogramme TH et visuel du dos à l'encre blanche" width="1800" height="1005" loading="lazy">
-          <figcaption>Classic · t-shirt noir</figcaption>
-        </figure>
-        <figure class="car-slide" aria-roledescription="diapositive" aria-label="4 sur 4">
-          <img src="assets/lookbook/mockup-blanc-basique.webp" alt="T-shirt blanc KARUKERA coloris Classic : monogramme TH et visuel du dos à l'encre noire" width="1800" height="1005" loading="lazy">
-          <figcaption>Classic · t-shirt blanc</figcaption>
-        </figure>
-      </div>
+      <div class="car-track" id="home-track"></div>
       <button class="car-btn prev" type="button" aria-label="Voir le t-shirt précédent"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="car-btn next" type="button" aria-label="Voir le t-shirt suivant"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="car-dots" role="group" aria-label="Choisir un t-shirt"></div>
@@ -86,8 +69,16 @@
       <h2 class="ed-title heat-text" data-c="edition.nom"></h2>
       <p class="ed-hook" data-c="edition.accroche"></p>
       <p class="ed-text" data-c="edition.texte"></p>
-      <a class="btn" href="karukera.html">Précommander</a>
+      <a class="btn" href="karukera.html">Voir la boutique</a>
     </div>
+  </div>
+</section>
+
+<section class="section grille-section">
+  <div class="wrap reveal">
+    <h2 class="grille-titre gothic" data-c="accueil.grilleTitre"></h2>
+    <div class="grille-coloris" id="grille-coloris"></div>
+    <p class="grille-note">Chaque coloris existe sur t-shirt noir et sur t-shirt blanc · tailles S à XL</p>
   </div>
 </section>
 
@@ -109,7 +100,7 @@
 </section>
 </main>
 <footer id="footer"></footer>
-<script src="js/content.js?v=20261211c"></script>
-<script src="js/main.js?v=20261211c"></script>
+<script src="js/content.js?v=20261213f"></script>
+<script src="js/main.js?v=20261213f"></script>
 </body>
 </html>

@@ -673,3 +673,49 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 .payer-box .pay-note { margin-top: 0.8rem; font-size: .85rem; color: var(--gris); }
 .payer-box .cart-line { gap: 12px; align-items: flex-start; }
 .payer-box .cart-line span:last-child { white-space: nowrap; }
+
+/* ---------- Accueil : grille des coloris ---------- */
+.grille-section { padding-top: 0; }
+.grille-titre { font-size: clamp(2.2rem, 6vw, 3.6rem); text-align: center; margin: 0 0 1.6rem; }
+.grille-coloris { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.gc-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 14px; border-radius: 16px; background: var(--encre); border: 1px solid rgba(255,255,255,.08); color: var(--sable); text-decoration: none; transition: transform .2s, border-color .2s; }
+.gc-card:hover, .gc-card:focus-visible { transform: translateY(-4px); border-color: rgba(255,154,31,.55); }
+.gc-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; margin-bottom: 8px; }
+.gc-nom { font: 600 1rem/1.2 var(--label); letter-spacing: .12em; text-transform: uppercase; }
+.gc-detail { font-size: .82rem; color: var(--gris); }
+.gc-prix { margin-top: 4px; font: 600 1rem/1 var(--label); }
+.gc-prix b { color: var(--mangue); font-weight: 600; }
+.gc-prix s { color: var(--gris); font-weight: 400; margin-right: 4px; }
+.grille-note { text-align: center; color: var(--gris); font-size: .9rem; margin: 1.2rem 0 0; }
+@media (max-width: 900px) { .grille-coloris { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grille-coloris { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+
+/* ---------- Questions fréquentes ---------- */
+.faq-wrap { margin: clamp(50px, 8vw, 90px) 0 0; }
+.faq-titre { font: 600 1.1rem/1.2 var(--label); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 1rem; }
+.faq-item { border-bottom: 1px solid rgba(255,255,255,.1); }
+.faq-item summary { cursor: pointer; list-style: none; padding: 16px 32px 16px 0; position: relative; font-weight: 500; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font: 400 1.5rem/1 var(--label); color: var(--mangue); transition: transform .2s; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:focus-visible { outline: 2px solid var(--mangue); outline-offset: 4px; }
+.faq-item p { margin: 0 0 18px; color: #d7d2ca; }
+
+/* ---------- Moyens de paiement ---------- */
+.paiements { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 0; }
+.paiements span { padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.16); font: 600 .72rem/1.3 var(--label); letter-spacing: .08em; text-transform: uppercase; color: #d7d2ca; }
+.paiements em { font-style: normal; font-size: .8rem; color: var(--gris); margin-left: 4px; }
+
+/* ---------- WhatsApp ---------- */
+.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 50; display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 99px; background: #25d366; color: #052e16; font: 600 .85rem/1 var(--label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.45); transition: transform .2s; }
+.wa-float:hover, .wa-float:focus-visible { transform: translateY(-3px); }
+.btn-wa { background: #25d366 !important; color: #052e16 !important; }
+.wa-num { color: var(--sable); font-weight: 500; }
+@media (max-width: 560px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
+
+/* Grille des coloris sur téléphone : une rangée qui glisse au doigt */
+@media (max-width: 560px) {
+  .grille-coloris { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4vw; gap: 12px; margin: 0 -4vw; padding: 4px 4vw 12px; scrollbar-width: none; }
+  .grille-coloris::-webkit-scrollbar { display: none; }
+  .gc-card { flex: 0 0 62%; scroll-snap-align: start; }
+}

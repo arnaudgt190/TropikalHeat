@@ -10,6 +10,25 @@
   const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), C);
   const page = document.body.dataset.page;
 
+  /* ---------- Livraison : un seul message, qui suit le prix de lancement ----------
+     {livraison} et {livraisonDetail} dans content.js sont remplacés ici, pour ne jamais se contredire */
+  (() => {
+    const E0 = C.edition || {}, L = E0.livraison || {}, LC = E0.lancement || {};
+    const fin = LC.jusquau ? new Date(LC.jusquau + "T23:59:59-04:00") : null;
+    const offerte = !!L.offerteLancement && !!LC.actif && (!fin || Date.now() <= fin.getTime());
+    const date = fin ? fin.toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "America/Guadeloupe" }) : "";
+    const regle = `gratuite à moins de ${L.gratuitSousKm} km du Gosier (Pointe-à-Pitre, Les Abymes, Baie-Mahault, Sainte-Anne…), à partir de ${L.prixParTranche} € ailleurs en Guadeloupe`;
+    const court = offerte ? `Livraison offerte partout en Guadeloupe${date ? " jusqu'au " + date : ""}` : `Livraison gratuite à moins de ${L.gratuitSousKm} km du Gosier`;
+    const detail = offerte ? `Livraison offerte partout en Guadeloupe${date ? " jusqu'au " + date : ""} (prix de lancement), puis ${regle}` : `Livraison ${regle}`;
+    const remplace = (o) => {
+      if (typeof o === "string") return o.replace(/\{livraison\}/g, court).replace(/\{livraisonDetail\}/g, detail);
+      if (Array.isArray(o)) return o.map(remplace);
+      if (o && typeof o === "object") { Object.keys(o).forEach((k) => { o[k] = remplace(o[k]); }); return o; }
+      return o;
+    };
+    remplace(C);
+  })();
+
 
   /* ---------- Envoi d'un formulaire vers le Google Apps Script (arrive dans ta boîte mail) ---------- */
   const OUVERTURE = Date.now();
@@ -71,6 +90,19 @@
     e.currentTarget.setAttribute("aria-expanded", open);
   });
 
+  /* ---------- WhatsApp : lien direct + bouton flottant ---------- */
+  function lienWA() { return `https://wa.me/${C.marque.whatsapp}?text=${encodeURIComponent(C.marque.whatsappMessage || "")}`; }
+  if (C.marque.whatsapp && page !== "payer") {
+    const wa = document.createElement("a");
+    wa.className = "wa-float";
+    wa.href = lienWA();
+    wa.target = "_blank";
+    wa.rel = "noopener";
+    wa.setAttribute("aria-label", "M'écrire sur WhatsApp");
+    wa.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11.1c0 2.4 1.1 4.5 2.9 6L5 21l4.1-1.9c.9.3 1.9.4 2.9.4 5 0 9-3.6 9-8.1S17 3 12 3zm-3.6 9.3a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm3.6 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm3.6 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z"/></svg><span>WhatsApp</span>`;
+    document.body.appendChild(wa);
+  }
+
   $("#footer").innerHTML = `
     <div class="foot-top">
       <img src="assets/monogramme.svg" alt="" width="72" height="72">
@@ -82,6 +114,7 @@
       <span class="foot-links">
         <a href="${C.marque.instagram}" target="_blank" rel="noopener">Instagram</a>
         ${C.marque.tiktok ? `<a href="${C.marque.tiktok}" target="_blank" rel="noopener">TikTok</a>` : ""}
+        ${C.marque.whatsapp ? `<a href="${lienWA()}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
         <a href="mailto:${C.marque.email}">${C.marque.email}</a>
       </span>
     </div>
@@ -241,6 +274,56 @@
     };
   });
 
+  /* ---------- Contact : WhatsApp ---------- */
+  if ($("#wa-contact") && C.marque.whatsapp) {
+    $("#wa-contact").hidden = false;
+    $("#wa-link").href = lienWA();
+    $("#wa-num").textContent = C.marque.whatsappAffiche || "";
+  }
+
+  /* ---------- Accueil : carrousel avec tous les coloris (construit depuis content.js) ---------- */
+  const homeTrack = $("#home-track");
+  if (homeTrack) {
+    const nb = E.variantes.length;
+    homeTrack.innerHTML = E.variantes.map((v, i) => {
+      const col = (E.coloris || []).find((c) => c.id === v.coloris);
+      return `<figure class="car-slide" aria-roledescription="diapositive" aria-label="${i + 1} sur ${nb}">
+          <img src="${v.mockup}" alt="T-shirt ${v.tshirt} KARUKERA coloris ${col ? col.nom : v.coloris} : monogramme TH devant et visuel du dos" width="1800" height="1005"${i ? ' loading="lazy"' : ""}>
+          <figcaption>${v.nom}</figcaption>
+        </figure>`;
+    }).join("");
+  }
+
+  /* ---------- Accueil : grille des coloris avec les prix ---------- */
+  const grille = $("#grille-coloris");
+  if (grille) {
+    const carte = (c) => {
+      const v = E.variantes.find((x) => x.coloris === c.id && x.tshirt === "noir") || E.variantes.find((x) => x.coloris === c.id);
+      if (!v) return "";
+      const promo = enLancement && v.prixLancement && v.prixLancement !== v.prix;
+      return `<a class="gc-card" href="karukera.html?coloris=${c.id}">
+        <img src="assets/vote/${c.id}-noir.webp?v=5" alt="Dos du t-shirt KARUKERA, coloris ${c.nom}" width="720" height="720" loading="lazy">
+        <span class="gc-nom">${c.nom}</span>
+        <span class="gc-detail">${c.detail}</span>
+        <span class="gc-prix">${promo ? `<s>${v.prix}</s> ` : ""}<b>${prixAffiche(v)}</b></span>
+      </a>`;
+    };
+    const dessineGrille = () => { grille.innerHTML = E.coloris.map(carte).join(""); };
+    dessineGrille();
+    document.addEventListener("lancement:maj", dessineGrille);
+  }
+
+  /* ---------- Questions fréquentes ---------- */
+  const faq = $("#faq");
+  if (faq && C.faq) {
+    faq.innerHTML = C.faq.map((x) => `<details class="faq-item"><summary>${x.q}</summary><p>${x.r}</p></details>`).join("");
+  }
+
+  /* ---------- Moyens de paiement acceptés ---------- */
+  $$("[data-paiements]").forEach((el) => {
+    el.innerHTML = ["Carte bancaire", "Visa", "Mastercard", "Apple Pay", "Google Pay"].map((m) => `<span>${m}</span>`).join("") + `<em>🔒 Paiement sécurisé par Stripe</em>`;
+  });
+
   /* ---------- Page Boutique : variantes, tailles, ajout au panier ---------- */
   if (page === "edition") {
     const pn = $("#pack-note"), PK = E.pack || {};
@@ -333,6 +416,9 @@
       });
       sWrap.appendChild(b);
     });
+    /* karukera.html?coloris=ocean : arrive directement sur le bon coloris (grille de l'accueil) */
+    const colParam = new URLSearchParams(location.search).get("coloris");
+    if (colParam && trouve(colParam, "noir")) variant = trouve(colParam, "noir");
     pick(variant, true);
     const stockL = $("#stock-launch");
     if (stockL) stockL.hidden = !enLancement;
@@ -643,7 +729,7 @@
     grid.innerHTML = V.coloris.map((c) => `
       <button type="button" class="vote-card" role="checkbox" aria-checked="false" data-id="${c.id}">
         <span class="vc-rang" aria-hidden="true"></span>
-        <img src="assets/vote/${c.id}-noir.webp" alt="Dos du t-shirt KARUKERA, coloris ${c.nom}" width="720" height="720" loading="lazy">
+        <img src="assets/vote/${c.id}-noir.webp?v=5" alt="Dos du t-shirt KARUKERA, coloris ${c.nom}" width="720" height="720" loading="lazy">
         <span class="vc-nom">${c.nom}</span>
         <span class="vc-detail">${c.detail}</span>
       </button>`).join("");
@@ -664,7 +750,7 @@
     $$(".vote-toggle button").forEach((b) => b.addEventListener("click", () => {
       fond = b.dataset.fond;
       $$(".vote-toggle button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      $$(".vote-card", grid).forEach((x) => { $("img", x).src = `assets/vote/${x.dataset.id}-${fond}.webp`; });
+      $$(".vote-card", grid).forEach((x) => { $("img", x).src = `assets/vote/${x.dataset.id}-${fond}.webp?v=5`; });
     }));
 
     const afficherResultats = async (intro) => {

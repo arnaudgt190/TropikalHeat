@@ -17,7 +17,11 @@ window.CONTENT = {
     /* true = bouton « Payer par carte » (Stripe) dans le panier.
        Ne l'active qu'une fois la clé STRIPE_KEY collée dans les propriétés du script Google. */
     paiementEnLigne: true,
-    ville: "Le Gosier, Guadeloupe"
+    ville: "Le Gosier, Guadeloupe",
+    /* Numéro WhatsApp au format international, sans + ni espaces (vide = pas de bouton WhatsApp) */
+    whatsapp: "590690612582",
+    whatsappAffiche: "+590 690 61 25 82",
+    whatsappMessage: "Bonjour Tropikal Heat ! "
   },
 
     accueil: {
@@ -25,8 +29,12 @@ window.CONTENT = {
     titre: "Le soleil de l'archipel, à porter tous les jours.",
     texte: "Tropikal Heat, c'est la chaleur des îles cousue dans un streetwear propre, pensé pour la vie de tous les jours. Des pièces imprimées en Guadeloupe.",
     bouton: "Découvrir l'édition KARUKERA",
-    reassurance: ["Livraison gratuite à moins de 20 km du Gosier", "Tailles S à XL", "Impression DTF réalisée en Guadeloupe"],
-    bandeau: ["Imprimé à la demande", "Streetwear des îles", "Feel the heat", "Karukera", "Made in Guadeloupe", "Précommande ouverte", "Vibration", "L'île aux belles eaux"]
+    /* {livraison} est remplacé automatiquement : « offerte partout » pendant le prix de lancement, sinon la règle des 20 km */
+    reassurance: ["{livraison}", "Tailles S à XL", "Impression DTF réalisée en Guadeloupe"],
+    /* Bandeau défilant : garde 3 ou 4 messages (le prix de lancement s'ajoute devant tout seul) */
+    bandeau: ["Made in Guadeloupe", "Imprimé à la demande", "Précommande ouverte"],
+    /* Grille des coloris avec les prix, sous le bloc KARUKERA */
+    grilleTitre: "Choisis ton coloris"
   },
 
   edition: {
@@ -60,16 +68,16 @@ window.CONTENT = {
     /* Production : tout est imprimé à la demande (texte affiché sous les coloris) */
     production: "🔥 Chaque t-shirt est imprimé à la demande en Guadeloupe : zéro gaspillage, une pièce faite pour toi. Livraison sous 3 semaines max.",
     variantes: [
-      { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-TH-contour.webp",  prix: "39,99 €", prixLancement: "34,99 €" },
-      { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-TH-contour.webp", prix: "39,99 €", prixLancement: "34,99 €" },
-      { id: "noir-ocean",    coloris: "ocean",    tshirt: "noir",  nom: "Ocean · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-ocean.webp",       prix: "39,99 €", prixLancement: "34,99 €" },
-      { id: "blanc-ocean",   coloris: "ocean",    tshirt: "blanc", nom: "Ocean · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-ocean.webp",      prix: "39,99 €", prixLancement: "34,99 €" },
-      { id: "noir-mangrove", coloris: "mangrove", tshirt: "noir",  nom: "Mangrove · t-shirt noir",  mockup: "assets/lookbook/mockup-noir-mangrove.webp",    prix: "39,99 €", prixLancement: "34,99 €" },
-      { id: "blanc-mangrove",coloris: "mangrove", tshirt: "blanc", nom: "Mangrove · t-shirt blanc", mockup: "assets/lookbook/mockup-blanc-mangrove.webp",   prix: "39,99 €", prixLancement: "34,99 €" },
-      { id: "noir-sable",    coloris: "sable",    tshirt: "noir",  nom: "Sable · t-shirt noir",     mockup: "assets/lookbook/mockup-noir-sable.webp",       prix: "39,99 €", prixLancement: "34,99 €" },
-      { id: "blanc-sable",   coloris: "sable",    tshirt: "blanc", nom: "Sable · t-shirt blanc",    mockup: "assets/lookbook/mockup-blanc-sable.webp",      prix: "39,99 €", prixLancement: "34,99 €" },
-      { id: "noir",          coloris: "classic",  tshirt: "noir",  nom: "Classic · t-shirt noir",   mockup: "assets/lookbook/mockup-noir-basique.webp",     prix: "34,99 €", prixLancement: "29,99 €" },
-      { id: "blanc",         coloris: "classic",  tshirt: "blanc", nom: "Classic · t-shirt blanc",  mockup: "assets/lookbook/mockup-blanc-basique.webp",    prix: "34,99 €", prixLancement: "29,99 €" }
+      { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/mockups/sunrise-noir.webp",  prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/mockups/sunrise-blanc.webp", prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "noir-ocean",    coloris: "ocean",    tshirt: "noir",  nom: "Ocean · t-shirt noir",     mockup: "assets/mockups/ocean-noir.webp",       prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "blanc-ocean",   coloris: "ocean",    tshirt: "blanc", nom: "Ocean · t-shirt blanc",    mockup: "assets/mockups/ocean-blanc.webp",      prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "noir-mangrove", coloris: "mangrove", tshirt: "noir",  nom: "Mangrove · t-shirt noir",  mockup: "assets/mockups/mangrove-noir.webp",    prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "blanc-mangrove",coloris: "mangrove", tshirt: "blanc", nom: "Mangrove · t-shirt blanc", mockup: "assets/mockups/mangrove-blanc.webp",   prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "noir-sable",    coloris: "sable",    tshirt: "noir",  nom: "Sable · t-shirt noir",     mockup: "assets/mockups/sable-noir.webp",       prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "blanc-sable",   coloris: "sable",    tshirt: "blanc", nom: "Sable · t-shirt blanc",    mockup: "assets/mockups/sable-blanc.webp",      prix: "39,99 €", prixLancement: "34,99 €" },
+      { id: "noir",          coloris: "classic",  tshirt: "noir",  nom: "Classic · t-shirt noir",   mockup: "assets/mockups/classic-noir.webp",     prix: "34,99 €", prixLancement: "29,99 €" },
+      { id: "blanc",         coloris: "classic",  tshirt: "blanc", nom: "Classic · t-shirt blanc",  mockup: "assets/mockups/classic-blanc.webp",    prix: "34,99 €", prixLancement: "29,99 €" }
     ],
     /* Bandeau de la Boutique (le message du prix de lancement s'ajoute devant) */
     bandeauBoutique: ["Feel the heat", "Précommande ouverte"],
@@ -117,18 +125,29 @@ window.CONTENT = {
       "Coton 190 g/m², coupe unisexe",
       "Monogramme TH au cœur 6 cm · dos 27 × 36 cm",
       "Impression DTF à la demande, réalisée en Guadeloupe dès réception du paiement",
-      "Livraison gratuite à moins de 20 km du Gosier (Pointe-à-Pitre, Les Abymes, Baie-Mahault, Sainte-Anne…), à partir de 3 € ailleurs en Guadeloupe",
+      "{livraisonDetail}",
       "Livraison en Guadeloupe uniquement pour l'instant (pas encore d'envoi en Martinique, en Guyane ni en métropole)"
     ],
     precommande: {
       titre: "Précommande ouverte",
-      texte: "Réserve ta pièce avant la sortie officielle ! Livraison offerte à moins de 20 km du Gosier, et à partir de 3 € ailleurs en Guadeloupe.",
+      texte: "Réserve ta pièce avant la sortie officielle ! {livraison}.",
       /* Colle ici ton lien de paiement Stripe ou SumUp quand il est prêt.
          Tant qu'il est vide, le bouton ouvre le petit formulaire de précommande. */
       lienPaiement: "",
       merci: "Merci ! Ta précommande est bien reçue 🔥 Tu vas recevoir un mail avec un bouton « Payer ma commande » : règle-la par carte quand tu es prêt(e), ton prix est réservé. Ta pièce part à l'impression dès réception du paiement."
     }
   },
+
+  /* Questions fréquentes (page Boutique). {livraisonDetail} est remplacé automatiquement. */
+  faq: [
+    { q: "Quand vais-je recevoir mon t-shirt ?", r: "Chaque t-shirt est imprimé à la demande en Guadeloupe dès réception du paiement. Je te le remets en main propre sous 3 semaines maximum, et je te contacte pour convenir du jour et du lieu." },
+    { q: "Comment se passe la livraison ?", r: "La remise se fait en main propre, en Guadeloupe uniquement pour l'instant. {livraisonDetail}." },
+    { q: "Quelle taille choisir ?", r: "La coupe est unisexe, du S au XL. Prends ta taille habituelle pour un tombé classique, ou une taille au-dessus pour un look plus ample. Un doute ? Écris-moi, je te conseille." },
+    { q: "Je peux changer d'avis ?", r: "Oui : tu as 14 jours après réception pour exercer ton droit de rétractation (détails dans les conditions de vente). Pour toute question sur une taille ou un échange, écris-moi." },
+    { q: "Comment entretenir mon t-shirt ?", r: "Lave-le à l'envers, à 30 °C maximum, sans sèche-linge. Repasse-le à l'envers en évitant l'impression. C'est comme ça que le visuel reste beau longtemps." },
+    { q: "Le paiement est-il sécurisé ?", r: "Oui, le paiement par carte passe par Stripe (carte bancaire, Apple Pay, Google Pay). Je ne vois jamais tes données bancaires. Tu peux aussi précommander et régler plus tard avec le lien reçu par mail." },
+    { q: "C'est quoi un code ami ?", r: "Si un proche de la marque t'a donné son code (par exemple PRENOM-TH), entre-le dans le panier : tu as −10 % sur ta commande, en plus du prix de lancement." }
+  ],
 
   univers: {
     titre: "Un univers, pas juste un vêtement.",
@@ -147,10 +166,10 @@ window.CONTENT = {
   },
 
   inscription: {
-    titre: "Sois prévenu de la sortie",
-    texte: "Laisse ton prénom et ton email : tu seras le premier informé de l'ouverture des ventes, des prochaines éditions et des drops.",
+    titre: "Rejoins la famille",
+    texte: "Nouvelles éditions, coulisses et bons plans réservés aux abonnés : laisse ton prénom et ton email, et tu seras le premier au courant.",
     bouton: "Je m'inscris",
-    merci: "C'est noté ! Tu seras parmi les premiers prévenus. Un mail de bienvenue t'attend dans ta boîte 📬",
+    merci: "Bienvenue dans la famille ! Un mail de bienvenue t'attend dans ta boîte 📬",
     mentions: "En t'inscrivant, tu acceptes de recevoir les emails de Tropikal Heat. Tu peux te désinscrire à tout moment."
   },
 

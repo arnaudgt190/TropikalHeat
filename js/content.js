@@ -144,7 +144,7 @@ window.CONTENT = {
     { q: "Comment se passe la livraison ?", r: "La remise se fait en main propre, en Guadeloupe uniquement pour l'instant. {livraisonDetail}." },
     { q: "Quelle taille choisir ?", r: "La coupe est unisexe, du S au XL. Prends ta taille habituelle pour un tombé classique, ou une taille au-dessus pour un look plus ample. Un doute ? Écris-moi, je te conseille." },
     { q: "Je peux changer d'avis ?", r: "Oui : tu as 14 jours après réception pour exercer ton droit de rétractation (détails dans les conditions de vente). Pour toute question sur une taille ou un échange, écris-moi." },
-    { q: "Comment entretenir mon t-shirt ?", r: "Lave-le à l'envers, à 30 °C maximum, sans sèche-linge. Repasse-le à l'envers en évitant l'impression. C'est comme ça que le visuel reste beau longtemps." },
+    { q: "Comment entretenir mon t-shirt ?", r: "Lave-le à l'envers (c'est aussi le conseil de mon imprimeur), à 30 °C maximum. Pas de sèche-linge : laisse-le sécher à l'air libre. Ne repasse jamais sur le design : si besoin, repasse le t-shirt à l'envers. Évite l'eau de Javel et les adoucissants agressifs. C'est comme ça que le visuel reste beau longtemps." },
     { q: "Le paiement est-il sécurisé ?", r: "Oui, le paiement par carte passe par Stripe (carte bancaire, Apple Pay, Google Pay). Je ne vois jamais tes données bancaires. Tu peux aussi précommander et régler plus tard avec le lien reçu par mail." },
     { q: "C'est quoi un code ami ?", r: "Si un proche de la marque t'a donné son code (par exemple PRENOM-TH), entre-le dans le panier : tu as −10 % sur ta commande, en plus du prix de lancement." }
   ],

@@ -122,7 +122,7 @@ window.CONTENT = {
       ]
     },
     details: [
-      "Coton 190 g/m², coupe unisexe",
+      "100 % coton ringspun semi-peigné · 190 g/m², tissu épais et doux · coupe unisexe",
       "Monogramme TH au cœur 6 cm · dos 27 × 36 cm",
       "Impression DTF à la demande, réalisée en Guadeloupe dès réception du paiement",
       "{livraisonDetail}",

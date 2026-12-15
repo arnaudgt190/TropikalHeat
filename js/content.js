@@ -35,7 +35,7 @@ window.CONTENT = {
     bandeau: ["Imprimé en Guadeloupe", "Fait à la demande", "Précommande ouverte"],
     /* Vague de production : message en tête des bandeaux et du panier jusqu'à la date (incluse), puis disparaît tout seul.
        actif: false pour le cacher. */
-    vague: { actif: true, jusquau: "2026-12-19", texte: "🎄 Commande avant le 19 décembre, reçois-le pour Noël" },
+    vague: { actif: false, jusquau: "2026-12-19", texte: "🎄 Commande avant le 19 décembre, reçois-le pour Noël" },
     /* Grille des coloris avec les prix, sous le bloc KARUKERA */
     grilleTitre: "Choisis ton coloris"
   },

@@ -317,13 +317,32 @@
       const v = E.variantes.find((x) => x.coloris === c.id && x.tshirt === "noir") || E.variantes.find((x) => x.coloris === c.id);
       if (!v) return "";
       const promo = enLancement && v.prixLancement && v.prixLancement !== v.prix;
-      return `<a class="gc-card" href="karukera.html?coloris=${c.id}">
-        <img src="assets/vote/${c.id}-noir.webp?v=5" alt="Dos du t-shirt KARUKERA, coloris ${c.nom}" width="720" height="720" loading="lazy">
+      /* Pas de prix barré : le prix normal n'a encore jamais été pratiqué (règle du prix de référence). On l'annonce comme prix à venir. */
+      return `<a class="gc-card" href="karukera.html?coloris=${c.id}" data-coloris="${c.id}">
+        <span class="gc-photos" aria-label="Coloris ${c.nom} sur t-shirt noir et blanc : fais glisser">
+          <img src="assets/vote/${c.id}-noir.webp?v=5" alt="Dos du t-shirt noir KARUKERA, coloris ${c.nom}" width="720" height="720" loading="lazy">
+          <img src="assets/vote/${c.id}-blanc.webp?v=5" alt="Dos du t-shirt blanc KARUKERA, coloris ${c.nom}" width="720" height="720" loading="lazy">
+        </span>
+        <span class="gc-points" aria-hidden="true"><i class="on"></i><i></i></span>
         <span class="gc-nom">${c.nom}</span>
         <span class="gc-detail">${c.detail}</span>
-        <span class="gc-prix">${promo ? `<s>${v.prix}</s> ` : ""}<b>${prixAffiche(v)}</b></span>
+        <span class="gc-prix"><b>${prixAffiche(v)}</b>${promo ? `<small>Prix de lancement · puis ${v.prix}</small>` : ""}</span>
       </a>`;
     };
+    /* Ordinateur : au survol, on montre la version t-shirt blanc */
+    if (matchMedia("(hover: hover)").matches) {
+      grille.addEventListener("mouseover", (e) => { const ph = e.target.closest(".gc-card") && e.target.closest(".gc-card").querySelector(".gc-photos"); if (ph) ph.scrollTo({ left: ph.clientWidth, behavior: "smooth" }); });
+      grille.addEventListener("mouseout", (e) => { const card = e.target.closest(".gc-card"); if (card && !card.contains(e.relatedTarget)) card.querySelector(".gc-photos").scrollTo({ left: 0, behavior: "smooth" }); });
+    }
+    /* Photos noir / blanc : on suit le défilement pour les points et le lien (karukera.html?coloris=…&tshirt=blanc) */
+    grille.addEventListener("scroll", (e) => {
+      const ph = e.target.closest && e.target.closest(".gc-photos");
+      if (!ph) return;
+      const blanc = ph.scrollLeft > ph.clientWidth / 2;
+      const card = ph.closest(".gc-card");
+      card.querySelectorAll(".gc-points i").forEach((p, k) => p.classList.toggle("on", k === (blanc ? 1 : 0)));
+      card.href = `karukera.html?coloris=${card.dataset.coloris}${blanc ? "&tshirt=blanc" : ""}`;
+    }, true);
     const dessineGrille = () => { grille.innerHTML = E.coloris.map(carte).join(""); };
     dessineGrille();
     document.addEventListener("lancement:maj", dessineGrille);
@@ -437,7 +456,8 @@
     });
     /* karukera.html?coloris=ocean : arrive directement sur le bon coloris (grille de l'accueil) */
     const colParam = new URLSearchParams(location.search).get("coloris");
-    if (colParam && trouve(colParam, "noir")) variant = trouve(colParam, "noir");
+    const tsParam = new URLSearchParams(location.search).get("tshirt") === "blanc" ? "blanc" : "noir";
+    if (colParam && trouve(colParam, tsParam)) variant = trouve(colParam, tsParam);
     pick(variant, true);
     const stockL = $("#stock-launch");
     if (stockL) stockL.hidden = !enLancement;

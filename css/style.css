@@ -681,12 +681,17 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 .grille-coloris { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .gc-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 14px; border-radius: 16px; background: var(--encre); border: 1px solid rgba(255,255,255,.08); color: var(--sable); text-decoration: none; transition: transform .2s, border-color .2s; }
 .gc-card:hover, .gc-card:focus-visible { transform: translateY(-4px); border-color: rgba(255,154,31,.55); }
-.gc-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; margin-bottom: 8px; }
+.gc-photos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 10px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gc-photos::-webkit-scrollbar { display: none; }
+.gc-card img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; scroll-snap-align: start; }
+.gc-points { display: flex; justify-content: center; gap: 6px; margin: 8px 0 4px; }
+.gc-points i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.25); transition: background .2s, width .2s; }
+.gc-points i.on { width: 16px; border-radius: 3px; background: var(--mangue); }
 .gc-nom { font: 600 1rem/1.2 var(--label); letter-spacing: .12em; text-transform: uppercase; }
 .gc-detail { font-size: .82rem; color: var(--gris); }
 .gc-prix { margin-top: 4px; font: 600 1rem/1 var(--label); }
 .gc-prix b { color: var(--mangue); font-weight: 600; }
-.gc-prix s { color: var(--gris); font-weight: 400; margin-right: 4px; }
+.gc-prix small { display: block; margin-top: 5px; font: 400 .72rem/1.3 var(--body); color: var(--gris); letter-spacing: 0; }
 .grille-note { text-align: center; color: var(--gris); font-size: .9rem; margin: 1.2rem 0 0; }
 @media (max-width: 900px) { .grille-coloris { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .grille-coloris { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }

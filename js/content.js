@@ -32,7 +32,7 @@ window.CONTENT = {
     /* {livraison} est remplacé automatiquement : « offerte partout » pendant le prix de lancement, sinon la règle des 20 km */
     reassurance: ["{livraison}", "Tailles S à 3XL", "Impression DTF réalisée en Guadeloupe"],
     /* Bandeau défilant : garde 3 ou 4 messages (le prix de lancement s'ajoute devant tout seul) */
-    bandeau: ["Made in Guadeloupe", "Imprimé à la demande", "Précommande ouverte"],
+    bandeau: ["Imprimé en Guadeloupe", "Fait à la demande", "Précommande ouverte"],
     /* Vague de production : message en tête des bandeaux et du panier jusqu'à la date (incluse), puis disparaît tout seul.
        actif: false pour le cacher. */
     vague: { actif: true, jusquau: "2026-12-19", texte: "🎄 Commande avant le 19 décembre, reçois-le pour Noël" },
@@ -55,6 +55,9 @@ window.CONTENT = {
        remiseParPiece € de moins pour chaque pièce à partir de la 2e, plafonnée à max € par commande.
        Mets actif: false pour la désactiver. */
     pack: { actif: true, remiseParPiece: 5, max: 10, horsLancement: true },  /* horsLancement : pas de pack pendant le prix de lancement */
+    /* Offre temporaire (remplace le pack tant qu'elle est en cours) : dans chaque paire de t-shirts, le moins cher à −pct %.
+       Non cumulable avec le code ami : la meilleure des deux remises est appliquée. S'arrête toute seule après jusquau. */
+    offre: { actif: true, nom: "Merry cHrEAsTmas", pct: 30, jusquau: "2026-12-19", accroche: "Le 2e t-shirt à −30 % : un pour toi, un à offrir 🎁" },
     /* Code ami (parrainage) : chaque proche a son code (ex. KEVIN-TH), créé dans l'onglet « Parrainage » du Google Sheet.
        remise : % de réduction pour celui qui utilise le code, cumulable avec le prix de lancement.
        cadeauToutes : 1 t-shirt offert au parrain toutes les N commandes payées avec son code.

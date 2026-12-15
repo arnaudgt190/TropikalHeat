@@ -177,6 +177,9 @@
   /* afficherDate: false → on écrit « pour une durée limitée » au lieu de la date de fin */
   const quandLct = LCT.afficherDate === false ? "pour une durée limitée" : "jusqu'au " + dateFinLct;
   const packActif = () => !!(E.pack || {}).actif && !(enLancement && (E.pack || {}).horsLancement);
+  /* Offre temporaire (ex. Merry cHrEAsTmas) : le 2e t-shirt de chaque paire (le moins cher) à −pct % */
+  const OF = E.offre || {};
+  const offreOn = !!(OF.actif && OF.pct && (!OF.jusquau || Date.now() <= new Date(OF.jusquau + "T23:59:59-04:00").getTime()));
   let restantes = null;
   const prixAffiche = (v) => (enLancement && v.prixLancement) ? v.prixLancement : v.prix;
   const prixDe = (v) => num(prixAffiche(v));
@@ -207,7 +210,7 @@
   if (marquee) {
     const dessine = (extra) => {
       const base = page === "edition" ? E.bandeauBoutique : C.accueil.bandeau;
-      const mots = [vagueOn ? VG.texte : "", extra].filter(Boolean).concat(base);
+      const mots = [vagueOn ? VG.texte : "", offreOn ? `${OF.nom} · le 2e t-shirt à −${OF.pct} %` : "", extra].filter(Boolean).concat(base);
       marquee.innerHTML = mots.map((w) => `<span>${w}</span><i>✦</i>`).join("").repeat(6);
       marquee.style.animationDuration = mots.length * 12 + "s"; /* même vitesse quel que soit le nombre de messages */
     };
@@ -340,7 +343,10 @@
   /* ---------- Page Boutique : variantes, tailles, ajout au panier ---------- */
   if (page === "edition") {
     const pn = $("#pack-note"), PK = E.pack || {};
-    if (pn && packActif()) {
+    if (pn && offreOn) {
+      pn.hidden = false;
+      pn.innerHTML = `<b>${OF.nom}</b> · ${OF.accroche || `le 2e t-shirt à −${OF.pct} %`}, appliqué dans le panier`;
+    } else if (pn && packActif()) {
       pn.hidden = false;
       pn.innerHTML = `<b>Pack</b> · −${PK.remiseParPiece} € par pièce dès la 2e${PK.max ? ` (jusqu'à −${PK.max} €)` : ""}, appliqué dans le panier`;
     }
@@ -460,7 +466,17 @@
     const variante = (id) => E.variantes.find((v) => v.id === id);
     const sousTotal = () => panier.reduce((s, l) => s + prixDe(variante(l.id)) * l.qte, 0);
     const PACK = E.pack || {};
-    const remisePack = (n) => packActif() && n >= 2 ? Math.min(PACK.remiseParPiece * (n - 1), PACK.max || Infinity) : 0;
+    /* Offre : prix unitaires du plus cher au moins cher, un sur deux (2e, 4e…) à −pct %. Même calcul que le script Google. */
+    const remiseOffre = () => {
+      if (!offreOn) return 0;
+      const u = [];
+      panier.forEach((l) => { const v = variante(l.id); for (let k = 0; k < l.qte; k++) u.push(prixDe(v)); });
+      u.sort((a, b) => b - a);
+      const base = u.reduce((s, p, i) => s + (i % 2 ? p : 0), 0);
+      return Math.round(base * OF.pct) / 100;
+    };
+    const remisePackSeul = (n) => packActif() && n >= 2 ? Math.min(PACK.remiseParPiece * (n - 1), PACK.max || Infinity) : 0;
+    const remisePack = (n) => offreOn ? (n === nbArticles() ? remiseOffre() : 0) : remisePackSeul(n);
     let ami = null;   /* { code, prenom } une fois le code vérifié par le script */
     /* Code ami : seulement sur les coloris qui ne sont pas dans parrainage.exclus (ex. Classic).
        La remise pack éventuelle est répartie au prorata, exactement comme dans le script Google. */
@@ -474,7 +490,15 @@
       const pack = remisePack(nbArticles()) * base / st;
       return Math.round((base - pack) * (PR.remise || 0)) / 100;
     };
-    const totalFinal = () => sousTotal() - remisePack(nbArticles()) - remiseAmi() + ship.prix;
+    const remiseAmiSeule = () => {
+      if (!ami) return 0;
+      return Math.round(sousTotalAmi() * (PR.remise || 0)) / 100;
+    };
+    /* Non cumulable : avec l'offre, on garde la meilleure des deux remises (offre OU code ami) */
+    const offreGagne = () => !(offreOn && ami && remiseAmiSeule() > remiseOffre());
+    const remiseGroupe = () => offreOn ? (offreGagne() ? remiseOffre() : 0) : remisePack(nbArticles());
+    const remiseAmiFinale = () => offreOn ? (offreGagne() ? 0 : remiseAmiSeule()) : remiseAmi();
+    const totalFinal = () => sousTotal() - remiseGroupe() - remiseAmiFinale() + ship.prix;
 
     const dessiner = () => {
       const n = nbArticles();
@@ -518,19 +542,24 @@
         roll($(".ci-price", li), euros(prixDe(v) * l.qte));
       });
       roll($("#subtotal"), euros(sousTotal()));
-      const remise = remisePack(n), pl = $("#pack-line"), ph = $("#pack-hint");
+      const remise = remiseGroupe(), pl = $("#pack-line"), ph = $("#pack-hint");
       pl.hidden = !remise;
-      if (remise) { $("#pack-label").textContent = `🔥 Remise pack · ${n} pièces`; roll($("#pack-amount"), "−" + euros(remise)); }
-      const enPlus = remisePack(n + 1) - remise;
-      ph.hidden = !packActif() || !enPlus;
-      if (enPlus) ph.textContent = n === 1 ? `Ajoute une 2e pièce et économise ${euros(enPlus)} 🔥` : `Encore 1 pièce et tu économises ${euros(enPlus)} de plus`;
+      if (remise) { $("#pack-label").textContent = offreOn ? `🎄 ${OF.nom} · −${OF.pct} %` : `🔥 Remise pack · ${n} pièces`; roll($("#pack-amount"), "−" + euros(remise)); }
+      if (offreOn) {
+        ph.hidden = n % 2 === 0;
+        ph.textContent = `Ajoute un ${n === 1 ? "2e" : "autre"} t-shirt : −${OF.pct} % sur le moins cher 🎁`;
+      } else {
+        const enPlus = remisePackSeul(n + 1) - remise;
+        ph.hidden = !packActif() || !enPlus;
+        if (enPlus) ph.textContent = n === 1 ? `Ajoute une 2e pièce et économise ${euros(enPlus)} 🔥` : `Encore 1 pièce et tu économises ${euros(enPlus)} de plus`;
+      }
       const cl = $("#code-line");
-      cl.hidden = !ami;
-      if (ami) { $("#code-label").textContent = `🎟️ Code ami · ${ami.prenom} · −${PR.remise} %`; roll($("#code-amount"), "−" + euros(remiseAmi())); }
+      cl.hidden = !ami || !remiseAmiFinale();
+      if (ami) { $("#code-label").textContent = `🎟️ Code ami · ${ami.prenom} · −${PR.remise} %`; roll($("#code-amount"), "−" + euros(remiseAmiFinale())); }
       if (ami && exclus.length) {
         const mc = $("#code-msg");
         mc.className = "promo-msg " + (sousTotalAmi() ? "ok" : "ko");
-        mc.textContent = sousTotalAmi() ? `✅ Code de ${ami.prenom} : −${PR.remise} % sur les coloris dégradés` : `Le code de ${ami.prenom} s'applique aux coloris dégradés (Sunrise, Ocean, Mangrove, Sable) 😉`;
+        mc.textContent = offreOn && sousTotalAmi() && offreGagne() && remiseOffre() ? `Non cumulable avec ${OF.nom} : on t'applique la meilleure remise 😉` : sousTotalAmi() ? `✅ Code de ${ami.prenom} : −${PR.remise} % sur les coloris dégradés` : `Le code de ${ami.prenom} s'applique aux coloris dégradés (Sunrise, Ocean, Mangrove, Sable) 😉`;
       }
       $("#cart-count-title").textContent = `${n} article${pluriel(n)}`;
       $("#ship-note").textContent = ship.detail ? `${ship.detail} · ${ship.prix ? "frais " + euros(ship.prix) : "livraison offerte"}` : "";
@@ -659,8 +688,8 @@
         modele: lignes.join("\n"),
         taille: panier.map((l) => `${l.qte}×${l.taille}`).join(", "),
         pieces: n,
-        prix: euros(sousTotal()) + (enLancement ? " (prix de lancement)" : "") + (remisePack(n) ? ` · remise pack −${euros(remisePack(n))}` : "") +
-          (ami ? ` · code ami ${ami.code} −${euros(remiseAmi())}` : ""),
+        prix: euros(sousTotal()) + (enLancement ? " (prix de lancement)" : "") + (remiseGroupe() ? ` · ${offreOn ? OF.nom : "remise pack"} −${euros(remiseGroupe())}` : "") +
+          (ami && remiseAmiFinale() ? ` · code ami ${ami.code} −${euros(remiseAmiFinale())}` : ""),
         code: ami ? ami.code : "",
         panier: JSON.stringify(panier.map((l) => ({ id: l.id, taille: l.taille, qte: l.qte }))),
         commune: sel.value,
@@ -716,7 +745,7 @@
         texte.textContent = "Ton prix est réservé. Règle-la par carte en toute sécurité : ton t-shirt part à l'impression dès réception du paiement.";
         $("#payer-lignes").innerHTML =
           j.lignes.map((x) => ligne(`${x.qte} × ${esc(x.nom)}`, esc(x.montant))).join("") +
-          (j.remise ? ligne("🔥 Remise pack", esc(j.remise), "cart-pack") : "") +
+          (j.remise ? ligne(esc(j.remiseNom || "🔥 Remise pack"), esc(j.remise), "cart-pack") : "") +
           (j.remiseAmi ? ligne(`🎟️ Code ami ${esc(j.code)} · −${esc(j.pct)} %`, esc(j.remiseAmi), "cart-pack") : "") +
           ligne(esc(j.livraison.split(" : ")[0]), esc(j.livraison.split(" : ")[1] || ""));
         $("#payer-total").textContent = j.total;

@@ -32,7 +32,10 @@ window.CONTENT = {
     /* {livraison} est remplacé automatiquement : « offerte partout » pendant le prix de lancement, sinon la règle des 20 km */
     reassurance: ["{livraison}", "Tailles S à 3XL", "Impression DTF réalisée en Guadeloupe"],
     /* Bandeau défilant : garde 3 ou 4 messages (le prix de lancement s'ajoute devant tout seul) */
-    bandeau: ["Imprimé en Guadeloupe", "Fait à la demande", "Précommande ouverte"],
+    bandeau: ["Made in Guadeloupe", "Imprimé à la demande", "Précommande ouverte"],
+    /* Vague de production : message en tête des bandeaux et du panier jusqu'à la date (incluse), puis disparaît tout seul.
+       actif: false pour le cacher. */
+    vague: { actif: true, jusquau: "2026-12-19", texte: "🎄 Commande avant le 19 décembre, reçois-le pour Noël" },
     /* Grille des coloris avec les prix, sous le bloc KARUKERA */
     grilleTitre: "Choisis ton coloris"
   },

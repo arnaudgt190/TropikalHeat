@@ -200,11 +200,14 @@
     : `plus que ${restantes} pièce${pluriel(restantes)} à ce prix`}${apres ? ", puis " + apres : ""}`;
 
   /* ---------- Bandeau défilant ---------- */
+  /* Vague de production (ex. Noël) : affichée jusqu'à vague.jusquau inclus, heure de Guadeloupe */
+  const VG = C.accueil.vague || {};
+  const vagueOn = !!(VG.actif && VG.texte && (!VG.jusquau || Date.now() <= new Date(VG.jusquau + "T23:59:59-04:00").getTime()));
   const marquee = $(".marquee-track");
   if (marquee) {
     const dessine = (extra) => {
       const base = page === "edition" ? E.bandeauBoutique : C.accueil.bandeau;
-      const mots = extra ? [extra, ...base] : base;
+      const mots = [vagueOn ? VG.texte : "", extra].filter(Boolean).concat(base);
       marquee.innerHTML = mots.map((w) => `<span>${w}</span><i>✦</i>`).join("").repeat(6);
       marquee.style.animationDuration = mots.length * 12 + "s"; /* même vitesse quel que soit le nombre de messages */
     };
@@ -533,8 +536,8 @@
       $("#ship-note").textContent = ship.detail ? `${ship.detail} · ${ship.prix ? "frais " + euros(ship.prix) : "livraison offerte"}` : "";
       roll($("#total"), euros(totalFinal()));
       const lc = $("#cart-launch");
-      lc.hidden = !enLancement;
-      if (enLancement) lc.innerHTML = texteLancement("");
+      lc.hidden = !enLancement && !vagueOn;
+      lc.innerHTML = [enLancement ? texteLancement("") : "", vagueOn ? `<b>${VG.texte}</b>` : ""].filter(Boolean).join("<br>");
     };
     liste.addEventListener("click", (e) => {
       const b = e.target.closest("button");

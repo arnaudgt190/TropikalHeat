@@ -210,7 +210,7 @@
   if (marquee) {
     const dessine = (extra) => {
       const base = page === "edition" ? E.bandeauBoutique : C.accueil.bandeau;
-      const mots = [vagueOn ? VG.texte : "", offreOn ? `🎄 ${OF.nom} · le 2e t-shirt à −${OF.pct} %${OF.jusquau ? " jusqu'au " + new Date(OF.jusquau + "T12:00:00-04:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : ""}` : "", extra].filter(Boolean).concat(base);
+      const mots = [vagueOn ? VG.texte : "", offreOn ? `🎄 ${OF.nom} · le 2e t-shirt à −${OF.pct} %${OF.afficherDate === false ? " · offre limitée" : OF.jusquau ? " jusqu'au " + new Date(OF.jusquau + "T12:00:00-04:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : ""}` : "", extra].filter(Boolean).concat(base);
       marquee.innerHTML = mots.map((w) => `<span>${w}</span><i>✦</i>`).join("").repeat(6);
       marquee.style.animationDuration = mots.length * 12 + "s"; /* même vitesse quel que soit le nombre de messages */
     };

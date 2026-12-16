@@ -56,8 +56,8 @@ window.CONTENT = {
        Mets actif: false pour la désactiver. */
     pack: { actif: true, remiseParPiece: 5, max: 10, horsLancement: true },  /* horsLancement : pas de pack pendant le prix de lancement */
     /* Offre temporaire (remplace le pack tant qu'elle est en cours) : dans chaque paire de t-shirts, le moins cher à −pct %.
-       Non cumulable avec le code ami : la meilleure des deux remises est appliquée. S'arrête toute seule après jusquau. */
-    offre: { actif: true, nom: "Merry cHrEAsTmas", pct: 30, jusquau: "2026-12-19", accroche: "Le 2e t-shirt à −30 % : un pour toi, un à offrir 🎁" },
+       Non cumulable avec le code ami : la meilleure des deux remises est appliquée. S'arrête toute seule après jusquau. afficherDate: false → « offre limitée » sans date à l'écran. */
+    offre: { actif: true, nom: "Merry cHrEAsTmas", pct: 30, jusquau: "2026-12-19", afficherDate: false, accroche: "Le 2e t-shirt à −30 % : un pour toi, un à offrir 🎁" },
     /* Code ami (parrainage) : chaque proche a son code (ex. KEVIN-TH), créé dans l'onglet « Parrainage » du Google Sheet.
        remise : % de réduction pour celui qui utilise le code, cumulable avec le prix de lancement.
        cadeauToutes : 1 t-shirt offert au parrain toutes les N commandes payées avec son code.

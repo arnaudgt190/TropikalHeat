@@ -32,7 +32,7 @@ window.CONTENT = {
     /* {livraison} est remplacé automatiquement : « offerte partout » pendant le prix de lancement, sinon la règle des 20 km */
     reassurance: ["{livraison}", "Tailles XS à 3XL", "Impression DTF réalisée en Guadeloupe"],
     /* Bandeau défilant : garde 3 ou 4 messages (le prix de lancement s'ajoute devant tout seul) */
-    bandeau: ["Échantillons validés ✅", "Commandes ouvertes", "Imprimé en Guadeloupe", "Livraison sous 3 semaines max"],
+    bandeau: ["Commandes ouvertes", "Imprimé en Guadeloupe", "Livraison sous 3 semaines max"],
     /* Vague de production : message en tête des bandeaux et du panier jusqu'à la date (incluse), puis disparaît tout seul.
        actif: false pour le cacher. */
     vague: { actif: false, jusquau: "2026-12-19", texte: "🎄 Commande avant le 19 décembre, reçois-le pour Noël" },
@@ -136,7 +136,7 @@ window.CONTENT = {
     ],
     precommande: {
       titre: "Commandes ouvertes",
-      texte: "Les échantillons sont validés ✅ Commande ta pièce, livrée en main propre sous 3 semaines maximum. {livraison}.",
+      texte: "Commande ta pièce, livrée en main propre sous 3 semaines maximum. {livraison}.",
       /* Colle ici ton lien de paiement Stripe ou SumUp quand il est prêt.
          Tant qu'il est vide, le bouton ouvre le petit formulaire de précommande. */
       lienPaiement: "",
@@ -146,7 +146,7 @@ window.CONTENT = {
 
   /* Questions fréquentes (page Boutique). {livraisonDetail} est remplacé automatiquement. */
   faq: [
-    { q: "Quand vais-je recevoir mon t-shirt ?", r: "Chaque t-shirt est imprimé à la demande en Guadeloupe. Les échantillons sont validés et la production est lancée : tu es livré(e) sous 3 semaines maximum après ton paiement. Je te contacte pour convenir du jour et du lieu de remise en main propre." },
+    { q: "Quand vais-je recevoir mon t-shirt ?", r: "Chaque t-shirt est imprimé à la demande en Guadeloupe. Tu es livré(e) en main propre sous 3 semaines maximum après ton paiement. Je te contacte pour convenir du jour et du lieu de remise en main propre." },
     { q: "Comment se passe la livraison ?", r: "La remise se fait en main propre, en Guadeloupe uniquement pour l'instant. {livraisonDetail}." },
     { q: "Quelle taille choisir ?", r: "La coupe est unisexe, du XS au 3XL. Prends ta taille habituelle pour un tombé classique, ou une taille au-dessus pour un look plus ample. Les mesures exactes sont dans le guide des tailles, juste au-dessus. Un doute ? Écris-moi, je te conseille." },
     { q: "Je peux changer d'avis ?", r: "Oui : tu as 14 jours après réception pour exercer ton droit de rétractation (détails dans les conditions de vente). Pour toute question sur une taille ou un échange, écris-moi." },

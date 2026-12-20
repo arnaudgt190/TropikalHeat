@@ -30,7 +30,7 @@ window.CONTENT = {
     texte: "Tropikal Heat, c'est la chaleur des îles cousue dans un streetwear propre, pensé pour la vie de tous les jours. Des pièces imprimées en Guadeloupe.",
     bouton: "Découvrir l'édition KARUKERA",
     /* {livraison} est remplacé automatiquement : « offerte partout » pendant le prix de lancement, sinon la règle des 20 km */
-    reassurance: ["{livraison}", "Tailles S à 3XL", "Impression DTF réalisée en Guadeloupe"],
+    reassurance: ["{livraison}", "Tailles XS à 3XL", "Impression DTF réalisée en Guadeloupe"],
     /* Bandeau défilant : garde 3 ou 4 messages (le prix de lancement s'ajoute devant tout seul) */
     bandeau: ["Échantillons validés ✅", "Commandes ouvertes", "Imprimé en Guadeloupe", "Livraison sous 3 semaines max"],
     /* Vague de production : message en tête des bandeaux et du panier jusqu'à la date (incluse), puis disparaît tout seul.
@@ -88,7 +88,7 @@ window.CONTENT = {
     /* Bandeau de la Boutique (le message du prix de lancement s'ajoute devant) */
     bandeauBoutique: ["Feel the heat", "Commandes ouvertes"],
     prix: "À partir de 40 €",
-    tailles: ["S", "M", "L", "XL", "XXL", "3XL"],
+    tailles: ["XS", "S", "M", "L", "XL", "XXL", "3XL"],
     /* Livraison (uniquement en Guadeloupe, pas d'envoi par la poste).
        Règle : moins de 20 km depuis Le Gosier = gratuit, puis 3 € par tranche de 10 km au-delà
        (20 à 29 km : 3 €, 30 à 39 km : 6 €, 40 à 49 km : 9 €…).
@@ -148,7 +148,7 @@ window.CONTENT = {
   faq: [
     { q: "Quand vais-je recevoir mon t-shirt ?", r: "Chaque t-shirt est imprimé à la demande en Guadeloupe. Les échantillons sont validés et la production est lancée : tu es livré(e) sous 3 semaines maximum après ton paiement. Je te contacte pour convenir du jour et du lieu de remise en main propre." },
     { q: "Comment se passe la livraison ?", r: "La remise se fait en main propre, en Guadeloupe uniquement pour l'instant. {livraisonDetail}." },
-    { q: "Quelle taille choisir ?", r: "La coupe est unisexe, du S au 3XL. Prends ta taille habituelle pour un tombé classique, ou une taille au-dessus pour un look plus ample. Les mesures exactes sont dans le guide des tailles, juste au-dessus. Un doute ? Écris-moi, je te conseille." },
+    { q: "Quelle taille choisir ?", r: "La coupe est unisexe, du XS au 3XL. Prends ta taille habituelle pour un tombé classique, ou une taille au-dessus pour un look plus ample. Les mesures exactes sont dans le guide des tailles, juste au-dessus. Un doute ? Écris-moi, je te conseille." },
     { q: "Je peux changer d'avis ?", r: "Oui : tu as 14 jours après réception pour exercer ton droit de rétractation (détails dans les conditions de vente). Pour toute question sur une taille ou un échange, écris-moi." },
     { q: "Comment entretenir mon t-shirt ?", r: "Lave-le à l'envers (c'est aussi le conseil de mon imprimeur), à 30 °C maximum. Pas de sèche-linge : laisse-le sécher à l'air libre. Ne repasse jamais sur le design : si besoin, repasse le t-shirt à l'envers. Évite l'eau de Javel et les adoucissants agressifs. C'est comme ça que le visuel reste beau longtemps." },
     { q: "Le paiement est-il sécurisé ?", r: "Oui, le paiement par carte passe par Stripe (carte bancaire, Apple Pay, Google Pay). Je ne vois jamais tes données bancaires. Tu peux aussi précommander et régler plus tard avec le lien reçu par mail." },

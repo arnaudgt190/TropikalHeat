@@ -379,7 +379,7 @@
     const cWrap = $("#coloris"), tWrap = $("#tshirts");
     const sWrap = $("#sizes");
     let variant = E.variantes[0];
-    let size = E.tailles[1] || E.tailles[0];
+    let size = E.tailles.indexOf("M") >= 0 ? "M" : (E.tailles[1] || E.tailles[0]);
     const trouve = (coloris, tshirt) => E.variantes.find((v) => v.coloris === coloris && v.tshirt === tshirt);
 
     const majLancement = () => {

@@ -32,7 +32,7 @@ window.CONTENT = {
     /* {livraison} est remplacé automatiquement : « offerte partout » pendant le prix de lancement, sinon la règle des 20 km */
     reassurance: ["{livraison}", "Tailles S à 3XL", "Impression DTF réalisée en Guadeloupe"],
     /* Bandeau défilant : garde 3 ou 4 messages (le prix de lancement s'ajoute devant tout seul) */
-    bandeau: ["Imprimé en Guadeloupe", "Fait à la demande", "Précommande ouverte"],
+    bandeau: ["Échantillons validés ✅", "Commandes ouvertes", "Imprimé en Guadeloupe", "Livraison sous 3 semaines max"],
     /* Vague de production : message en tête des bandeaux et du panier jusqu'à la date (incluse), puis disparaît tout seul.
        actif: false pour le cacher. */
     vague: { actif: false, jusquau: "2026-12-19", texte: "🎄 Commande avant le 19 décembre, reçois-le pour Noël" },
@@ -57,7 +57,7 @@ window.CONTENT = {
     pack: { actif: true, remiseParPiece: 5, max: 10, horsLancement: true },  /* horsLancement : pas de pack pendant le prix de lancement */
     /* Offre temporaire (remplace le pack tant qu'elle est en cours) : dans chaque paire de t-shirts, le moins cher à −pct %.
        Non cumulable avec le code ami : la meilleure des deux remises est appliquée. S'arrête toute seule après jusquau. afficherDate: false → « offre limitée » sans date à l'écran. */
-    offre: { actif: true, nom: "Merry cHrEAsTmas", pct: 30, jusquau: "2026-12-19", afficherDate: false, accroche: "Le 2e t-shirt à −30 % : un pour toi, un à offrir 🎁" },
+    offre: { actif: true, nom: "Merry cHrEAsTmas", pct: 30, jusquau: "2026-12-31", afficherDate: false, accroche: "Le 2e t-shirt à −30 % : un pour toi, un à offrir 🎁" },
     /* Code ami (parrainage) : chaque proche a son code (ex. KEVIN-TH), créé dans l'onglet « Parrainage » du Google Sheet.
        remise : % de réduction pour celui qui utilise le code, cumulable avec le prix de lancement.
        cadeauToutes : 1 t-shirt offert au parrain toutes les N commandes payées avec son code.
@@ -72,7 +72,7 @@ window.CONTENT = {
       { id: "classic",  nom: "Classic",  detail: "une seule couleur", pastille: "linear-gradient(135deg, #0b0b0b 50%, #f4f1ec 50%)" }
     ],
     /* Production : tout est imprimé à la demande (texte affiché sous les coloris) */
-    production: "🔥 Chaque t-shirt est imprimé à la demande en Guadeloupe : zéro gaspillage, une pièce faite pour toi. Livraison dès le lancement de la collection, les premières précommandes en priorité.",
+    production: "🔥 Chaque t-shirt est imprimé à la demande en Guadeloupe : zéro gaspillage, une pièce faite pour toi. Livraison en main propre sous 3 semaines maximum.",
     variantes: [
       { id: "noir-degrade",  coloris: "sunrise",  tshirt: "noir",  nom: "Sunrise · t-shirt noir",   mockup: "assets/mockups/sunrise-noir.webp",  prix: "39,99 €", prixLancement: "34,99 €" },
       { id: "blanc-degrade", coloris: "sunrise",  tshirt: "blanc", nom: "Sunrise · t-shirt blanc",  mockup: "assets/mockups/sunrise-blanc.webp", prix: "39,99 €", prixLancement: "34,99 €" },
@@ -86,7 +86,7 @@ window.CONTENT = {
       { id: "blanc",         coloris: "classic",  tshirt: "blanc", nom: "Classic · t-shirt blanc",  mockup: "assets/mockups/classic-blanc.webp",    prix: "34,99 €", prixLancement: "29,99 €" }
     ],
     /* Bandeau de la Boutique (le message du prix de lancement s'ajoute devant) */
-    bandeauBoutique: ["Feel the heat", "Précommande ouverte"],
+    bandeauBoutique: ["Feel the heat", "Commandes ouvertes"],
     prix: "À partir de 40 €",
     tailles: ["S", "M", "L", "XL", "XXL", "3XL"],
     /* Livraison (uniquement en Guadeloupe, pas d'envoi par la poste).
@@ -135,8 +135,8 @@ window.CONTENT = {
       "Livraison en Guadeloupe uniquement pour l'instant (pas encore d'envoi en Martinique, en Guyane ni en métropole)"
     ],
     precommande: {
-      titre: "Précommande ouverte",
-      texte: "Réserve ta pièce avant la sortie officielle ! {livraison}.",
+      titre: "Commandes ouvertes",
+      texte: "Les échantillons sont validés ✅ Commande ta pièce, livrée en main propre sous 3 semaines maximum. {livraison}.",
       /* Colle ici ton lien de paiement Stripe ou SumUp quand il est prêt.
          Tant qu'il est vide, le bouton ouvre le petit formulaire de précommande. */
       lienPaiement: "",
@@ -146,7 +146,7 @@ window.CONTENT = {
 
   /* Questions fréquentes (page Boutique). {livraisonDetail} est remplacé automatiquement. */
   faq: [
-    { q: "Quand vais-je recevoir mon t-shirt ?", r: "Chaque t-shirt est imprimé à la demande en Guadeloupe. Les livraisons démarrent dès le lancement de la collection, les premières précommandes en priorité. Je te contacte pour convenir du jour et du lieu de remise en main propre." },
+    { q: "Quand vais-je recevoir mon t-shirt ?", r: "Chaque t-shirt est imprimé à la demande en Guadeloupe. Les échantillons sont validés et la production est lancée : tu es livré(e) sous 3 semaines maximum après ton paiement. Je te contacte pour convenir du jour et du lieu de remise en main propre." },
     { q: "Comment se passe la livraison ?", r: "La remise se fait en main propre, en Guadeloupe uniquement pour l'instant. {livraisonDetail}." },
     { q: "Quelle taille choisir ?", r: "La coupe est unisexe, du S au 3XL. Prends ta taille habituelle pour un tombé classique, ou une taille au-dessus pour un look plus ample. Les mesures exactes sont dans le guide des tailles, juste au-dessus. Un doute ? Écris-moi, je te conseille." },
     { q: "Je peux changer d'avis ?", r: "Oui : tu as 14 jours après réception pour exercer ton droit de rétractation (détails dans les conditions de vente). Pour toute question sur une taille ou un échange, écris-moi." },

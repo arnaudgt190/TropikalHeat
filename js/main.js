@@ -1036,7 +1036,8 @@
   }
   /* ---------- Appli installable (PWA) ---------- */
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+    const enregistrer = () => navigator.serviceWorker.register("/sw.js").catch(() => {});
+    if (document.readyState === "complete") enregistrer(); else window.addEventListener("load", enregistrer);
   }
 
   const io = "IntersectionObserver" in window

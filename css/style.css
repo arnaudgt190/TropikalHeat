@@ -795,3 +795,27 @@ button:focus:not(:focus-visible), .btn:focus:not(:focus-visible), a:focus:not(:f
 .ci-remove.is-nudge { animation: th-non .42s ease; color: var(--corail); border-color: var(--corail); }
 @keyframes th-non { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .ci-remove.is-nudge { animation: none; } }
+
+/* Mini-aperçu du t-shirt choisi (boutique), collé sous l'en-tête */
+#mini-apercu {
+  position: fixed; z-index: 45; top: 76px; left: 50%;
+  display: flex; align-items: center; gap: 12px;
+  width: min(560px, calc(100% - 24px)); padding: 8px 16px 8px 8px;
+  background: rgba(14, 10, 10, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 72, 74, 0.35); border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  color: var(--blanc, #f4f1ec); text-align: left; cursor: pointer; font: inherit;
+  opacity: 0; pointer-events: none; transform: translate(-50%, -14px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+@media (min-width: 900px) { #mini-apercu { width: min(480px, calc(100% - 24px)); } }
+#mini-apercu.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.ma-img { flex: 0 0 auto; width: 60px; height: 64px; border-radius: 10px; overflow: hidden; background: #cfcbc4; }
+.ma-img img { width: 100%; height: 100%; object-fit: cover; object-position: 97% 50%; display: block; }
+.ma-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ma-txt b { font: 600 0.95rem/1.2 var(--label); letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-txt small { color: var(--gris); font-size: 0.8rem; }
+.ma-prix { flex: 0 0 auto; font: 600 1.05rem/1 var(--label); }
+#mini-apercu.ma-pop .ma-img { animation: ma-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ma-pop { 0% { transform: scale(.82); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { #mini-apercu, #mini-apercu.on { transition: opacity .2s; transform: translate(-50%, 0); } #mini-apercu.ma-pop .ma-img { animation: none; } }

@@ -387,6 +387,32 @@
       el.hidden = !enLancement;
       if (enLancement) el.innerHTML = texteLancement(variant.prix);
     };
+    /* Mini-aperçu collé sous l'en-tête : on voit toujours le t-shirt choisi pendant qu'on choisit coloris, t-shirt et taille */
+    const mini = document.createElement("button");
+    mini.type = "button";
+    mini.id = "mini-apercu";
+    mini.setAttribute("aria-label", "Revoir la photo du t-shirt choisi");
+    mini.innerHTML = `<span class="ma-img"><img alt="" width="1800" height="1005"></span><span class="ma-txt"><b></b><small></small></span><span class="ma-prix"></span>`;
+    document.body.appendChild(mini);
+    mini.addEventListener("click", () => car.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }));
+    const majMini = (anime) => {
+      if (!variant) return;
+      $("img", mini).src = variant.mockup;
+      $("b", mini).textContent = variant.nom;
+      $("small", mini).textContent = "Taille " + size;
+      $(".ma-prix", mini).textContent = prixAffiche(variant);
+      if (anime) { mini.classList.remove("ma-pop"); mini.offsetWidth; mini.classList.add("ma-pop"); }
+    };
+    if ("IntersectionObserver" in window) {
+      let photoVue = true, achatVu = false;
+      const maj = () => {
+        const on = !photoVue && achatVu;
+        if (on) { const r = $(".ed-buy").getBoundingClientRect(); mini.style.left = innerWidth >= 900 ? Math.round(r.left + r.width / 2) + "px" : ""; }
+        mini.classList.toggle("on", on);
+      };
+      new IntersectionObserver(([e]) => { photoVue = e.isIntersecting; maj(); }, { rootMargin: "-80px 0px 0px 0px" }).observe(car);
+      new IntersectionObserver(([e]) => { achatVu = e.isIntersecting; maj(); }).observe($(".ed-buy"));
+    }
     const pick = (v, fromCar) => {
       variant = v;
       roll($("#price"), prixAffiche(v));
@@ -402,6 +428,7 @@
       const pos = slidesCar.filter((sl) => !sl.hidden).findIndex((sl) => sl.dataset.id === v.id);
       if (change && car.refresh) car.refresh(pos);
       else if (!fromCar && car.goTo) car.goTo(pos);
+      majMini(!fromCar);
     };
     const variante = (id) => E.variantes.find((x) => x.id === id);
     /* les photos des autres coloris se chargent en arrière-plan : plus de saut au premier clic */
@@ -454,6 +481,7 @@
       b.addEventListener("click", () => {
         size = t;
         $$("button", sWrap).forEach((x) => x.setAttribute("aria-pressed", x === b));
+        majMini(true);
       });
       sWrap.appendChild(b);
     });

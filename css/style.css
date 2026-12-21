@@ -792,3 +792,6 @@ button:focus:not(:focus-visible), .btn:focus:not(:focus-visible), a:focus:not(:f
 .cart-item { transition: opacity .26s ease, transform .26s ease; }
 .cart-item.is-leaving { opacity: 0; transform: translateX(-24px); }
 @media (prefers-reduced-motion: reduce) { .ci-remove.is-holding::before { transition-duration: .8s; } .cart-item.is-leaving { transform: none; } }
+.ci-remove.is-nudge { animation: th-non .42s ease; color: var(--corail); border-color: var(--corail); }
+@keyframes th-non { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .ci-remove.is-nudge { animation: none; } }

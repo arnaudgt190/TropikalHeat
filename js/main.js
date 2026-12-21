@@ -594,16 +594,25 @@
     };
     /* Supprimer = maintenir appuyé 0,8 s (évite les suppressions par erreur) */
     let tenue = null;
-    const lacher = () => {
+    const aide = (b, type) => {
+      const sp = $("span", b);
+      if (!sp.dataset.txt) sp.dataset.txt = sp.textContent;
+      sp.textContent = type === "touch" ? "Garde le doigt appuyé 👆" : type === "clavier" ? "Garde la touche appuyée 👆" : "Garde le clic appuyé 👆";
+      b.classList.remove("is-nudge"); b.offsetWidth; b.classList.add("is-nudge");
+      clearTimeout(b._aide);
+      b._aide = setTimeout(() => { sp.textContent = sp.dataset.txt; b.classList.remove("is-nudge"); }, 2000);
+    };
+    const lacher = (court) => {
       if (!tenue) return;
       clearTimeout(tenue.t);
       tenue.b.classList.remove("is-holding");
+      if (court) aide(tenue.b, tenue.type);
       tenue = null;
     };
-    const tenir = (b) => {
+    const tenir = (b, type) => {
       lacher();
       b.classList.add("is-holding");
-      tenue = { b, t: setTimeout(() => {
+      tenue = { b, type, t: setTimeout(() => {
         const idx = +b.dataset.suppr;
         tenue = null;
         if (navigator.vibrate) navigator.vibrate(30);
@@ -615,17 +624,17 @@
     liste.addEventListener("pointerdown", (e) => {
       const b = e.target.closest(".ci-remove");
       if (!b || (e.pointerType === "mouse" && e.button !== 0)) return;
-      tenir(b);
+      tenir(b, e.pointerType);
     });
     ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => liste.addEventListener(ev, (e) => {
-      if (tenue && (ev !== "pointerleave" || e.target === tenue.b)) lacher();
+      if (tenue && (ev !== "pointerleave" || e.target === tenue.b)) lacher(ev === "pointerup");
     }, true));
     liste.addEventListener("contextmenu", (e) => { if (e.target.closest(".ci-remove")) e.preventDefault(); });
     liste.addEventListener("keydown", (e) => {
       const b = e.target.closest(".ci-remove");
-      if (b && (e.key === " " || e.key === "Enter")) { e.preventDefault(); if (!e.repeat) tenir(b); }
+      if (b && (e.key === " " || e.key === "Enter")) { e.preventDefault(); if (!e.repeat) tenir(b, "clavier"); }
     });
-    liste.addEventListener("keyup", (e) => { if (e.target.closest(".ci-remove")) lacher(); });
+    liste.addEventListener("keyup", (e) => { if (e.target.closest(".ci-remove")) lacher(true); });
     liste.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;

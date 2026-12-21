@@ -2,8 +2,8 @@
    - pages : réseau d'abord (toujours à jour), copie de secours hors connexion
    - images, polices, CSS et JS versionnés : cache d'abord (rapide)
    - rien d'autre n'est touché : paiement Stripe, Google Apps Script, envois de formulaires */
-const CACHE = "th-v1";
-const BASE = ["/", "/index.html", "/karukera.html", "/panier.html", "/manifest.webmanifest", "/assets/app-icon-192.png"];
+const CACHE = "th-v2";
+const BASE = ["/", "/index.html", "/karukera.html", "/panier.html", "/manifest.webmanifest", "/assets/app-icon2-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).catch(() => {}));

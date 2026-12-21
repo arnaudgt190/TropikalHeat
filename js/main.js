@@ -982,6 +982,58 @@
   }
 
   /* ---------- Apparition douce au défilement ---------- */
+
+  /* ---------- Effets : clic, curseur, ajout au panier ---------- */
+  const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calme) {
+    // onde de chaleur au clic sur les boutons
+    document.addEventListener("pointerdown", (e) => {
+      const b = e.target.closest(".btn, .swatch, button");
+      if (!b || b.disabled) return;
+      const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+      const o = document.createElement("span");
+      o.className = "fx-ripple";
+      o.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+      if (getComputedStyle(b).position === "static") b.style.position = "relative";
+      b.classList.add("fx-host");
+      b.appendChild(o);
+      o.addEventListener("animationend", () => o.remove());
+    });
+    // halo qui suit la souris (ordinateur seulement)
+    if (window.matchMedia("(pointer: fine)").matches) {
+      const g = document.createElement("div");
+      g.className = "fx-glow"; g.setAttribute("aria-hidden", "true");
+      document.body.appendChild(g);
+      let x = -500, y = -500, gx = x, gy = y, raf = 0;
+      const boucle = () => {
+        gx += (x - gx) * 0.18; gy += (y - gy) * 0.18;
+        g.style.transform = `translate(${gx}px, ${gy}px)`;
+        raf = Math.abs(x - gx) + Math.abs(y - gy) > 0.5 ? requestAnimationFrame(boucle) : 0;
+      };
+      document.addEventListener("pointermove", (e) => {
+        x = e.clientX; y = e.clientY; g.classList.add("on");
+        g.classList.toggle("big", !!e.target.closest("a, button, .swatch, [role=button]"));
+        if (!raf) raf = requestAnimationFrame(boucle);
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => g.classList.remove("on"));
+    }
+    // étincelles à l'ajout au panier
+    const add = document.getElementById("add-to-cart");
+    if (add) add.addEventListener("click", (e) => {
+      const r = add.getBoundingClientRect();
+      const cx = e.clientX || r.left + r.width / 2, cy = e.clientY || r.top + r.height / 2;
+      const cols = ["#FF9A1F", "#F2484A", "#E5175F", "#FFD27A"];
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("span");
+        s.className = "fx-spark";
+        const a = (Math.PI * 2 * i) / 14 + Math.random() * 0.4, dist = 50 + Math.random() * 60;
+        s.style.cssText = `left:${cx}px;top:${cy}px;background:${cols[i % 4]};--dx:${Math.cos(a) * dist}px;--dy:${Math.sin(a) * dist - 20}px`;
+        document.body.appendChild(s);
+        s.addEventListener("animationend", () => s.remove());
+      }
+      if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) { /* rien */ } }
+    });
+  }
   const io = "IntersectionObserver" in window
     ? new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.05, rootMargin: "0px 0px -40px 0px" })
     : null;

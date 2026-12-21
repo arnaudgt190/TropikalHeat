@@ -744,3 +744,23 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 .guide-tailles h3 { font: 600 1rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--corail); margin: 2rem 0 .7rem; }
 .guide-tailles ol { line-height: 1.7; padding-left: 1.3rem; margin: 0; }
 .guide-encadre { border: 1px solid var(--hibiscus); border-radius: 10px; padding: 14px 18px; margin: 1.6rem 0 0; line-height: 1.6; }
+
+/* ---------- Effets : clic, curseur, ajout au panier ---------- */
+.btn:active, .swatch:active, button:active { transform: scale(0.96); }
+.fx-host { overflow: hidden; isolation: isolate; }
+.fx-ripple { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle, rgba(255, 210, 122, 0.55) 0%, rgba(242, 72, 74, 0.25) 45%, transparent 70%);
+  transform: scale(0); animation: fx-ripple 0.6s ease-out forwards; }
+@keyframes fx-ripple { to { transform: scale(1); opacity: 0; } }
+.fx-glow { position: fixed; left: -160px; top: -160px; width: 320px; height: 320px; border-radius: 50%;
+  pointer-events: none; z-index: 9999; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 154, 31, 0.16) 0%, rgba(229, 23, 95, 0.08) 40%, transparent 70%);
+  transition: opacity 0.3s, width 0.3s, height 0.3s, left 0.3s, top 0.3s; will-change: transform; }
+.fx-glow.on { opacity: 1; }
+.fx-glow.big { width: 420px; height: 420px; left: -210px; top: -210px; }
+.fx-spark { position: fixed; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; z-index: 10000;
+  margin: -3.5px 0 0 -3.5px; box-shadow: 0 0 10px currentColor; animation: fx-spark 0.7s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes fx-spark { to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+.swatch[aria-pressed="true"], #sizes button[aria-pressed="true"], #coloris button[aria-pressed="true"] { animation: fx-pick 0.35s ease; }
+@keyframes fx-pick { 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fx-glow, .fx-ripple, .fx-spark { display: none; } .btn:active, .swatch:active, button:active { transform: none; } }

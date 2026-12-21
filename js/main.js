@@ -547,11 +547,11 @@
               <p class="ci-meta">Taille ${l.taille} · <span class="ci-unit"></span> l'unité</p>
               <div class="ci-actions">
                 <div class="qty" role="group" aria-label="Quantité">
-                  <button type="button" data-moins="${i}" aria-label="Retirer un exemplaire">−</button>
+                  <button type="button" data-moins="${i}" aria-label="Retirer un exemplaire"${panier[i].qte < 2 ? " disabled" : ""}>−</button>
                   <span class="ci-qty" aria-live="polite"></span>
                   <button type="button" data-plus="${i}" aria-label="Ajouter un exemplaire">+</button>
                 </div>
-                <button type="button" class="ci-remove" data-suppr="${i}">Supprimer</button>
+                <button type="button" class="ci-remove" data-suppr="${i}" aria-label="Supprimer l'article : maintiens appuyé"><span>Maintiens pour supprimer</span></button>
               </div>
             </div>
             <p class="ci-price"></p>
@@ -562,6 +562,7 @@
         const l = panier[i], v = variante(l.id);
         $(".ci-unit", li).textContent = prixAffiche(v);
         roll($(".ci-qty", li), String(l.qte));
+        $("[data-moins]", li).disabled = l.qte < 2;
         roll($(".ci-price", li), euros(prixDe(v) * l.qte));
       });
       roll($("#subtotal"), euros(sousTotal()));
@@ -591,12 +592,46 @@
       lc.hidden = !enLancement && !vagueOn;
       lc.innerHTML = [enLancement ? texteLancement("") : "", vagueOn ? `<b>${VG.texte}</b>` : ""].filter(Boolean).join("<br>");
     };
+    /* Supprimer = maintenir appuyé 0,8 s (évite les suppressions par erreur) */
+    let tenue = null;
+    const lacher = () => {
+      if (!tenue) return;
+      clearTimeout(tenue.t);
+      tenue.b.classList.remove("is-holding");
+      tenue = null;
+    };
+    const tenir = (b) => {
+      lacher();
+      b.classList.add("is-holding");
+      tenue = { b, t: setTimeout(() => {
+        const idx = +b.dataset.suppr;
+        tenue = null;
+        if (navigator.vibrate) navigator.vibrate(30);
+        const li = b.closest(".cart-item");
+        li.classList.add("is-leaving");
+        setTimeout(() => { panier.splice(idx, 1); sauverPanier(); dessiner(); liste.dispatchEvent(new Event("click")); }, 260);
+      }, 800) };
+    };
+    liste.addEventListener("pointerdown", (e) => {
+      const b = e.target.closest(".ci-remove");
+      if (!b || (e.pointerType === "mouse" && e.button !== 0)) return;
+      tenir(b);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => liste.addEventListener(ev, (e) => {
+      if (tenue && (ev !== "pointerleave" || e.target === tenue.b)) lacher();
+    }, true));
+    liste.addEventListener("contextmenu", (e) => { if (e.target.closest(".ci-remove")) e.preventDefault(); });
+    liste.addEventListener("keydown", (e) => {
+      const b = e.target.closest(".ci-remove");
+      if (b && (e.key === " " || e.key === "Enter")) { e.preventDefault(); if (!e.repeat) tenir(b); }
+    });
+    liste.addEventListener("keyup", (e) => { if (e.target.closest(".ci-remove")) lacher(); });
     liste.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       if (b.dataset.plus) panier[+b.dataset.plus].qte += 1;
-      if (b.dataset.moins) { const l = panier[+b.dataset.moins]; l.qte -= 1; if (l.qte < 1) panier.splice(+b.dataset.moins, 1); }
-      if (b.dataset.suppr) panier.splice(+b.dataset.suppr, 1);
+      if (b.dataset.suppr) return; /* la suppression se fait en maintenant le bouton appuyé */
+      if (b.dataset.moins) { const l = panier[+b.dataset.moins]; if (l.qte > 1) l.qte -= 1; }
       sauverPanier();
       dessiner();
     });

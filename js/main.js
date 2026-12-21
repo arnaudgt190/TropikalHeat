@@ -429,7 +429,7 @@
       }));
       const top = Object.keys(compte).sort((a, b) => compte[b] - compte[a])[0];
       const btn = top && $(`button[data-id="${top}"]`, cWrap);
-      if (btn) btn.insertAdjacentHTML("beforeend", `<small class="sw-badge sw-fav" title="Coloris préféré de la communauté">⭐ Favori</small>`);
+      if (btn && !$(".sw-phare", btn)) btn.insertAdjacentHTML("beforeend", `<small class="sw-badge sw-fav" title="Coloris préféré de la communauté">⭐ Favori</small>`);
     }).catch(() => {});
     const prixColoris = () => $$("button", cWrap).forEach((b) => { $("em", b).textContent = prixAffiche(trouve(b.dataset.id, variant.tshirt)); });
     prixColoris();

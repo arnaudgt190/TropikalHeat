@@ -392,12 +392,12 @@
     mini.type = "button";
     mini.id = "mini-apercu";
     mini.setAttribute("aria-label", "Revoir la photo du t-shirt choisi");
-    mini.innerHTML = `<span class="ma-img"><img alt="" width="1800" height="1005"></span><span class="ma-txt"><b></b><small></small></span><span class="ma-prix"></span>`;
+    mini.innerHTML = `<span class="ma-img"><img alt="" width="240" height="240"></span><span class="ma-txt"><b></b><small></small></span><span class="ma-prix"></span>`;
     document.body.appendChild(mini);
     mini.addEventListener("click", () => car.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }));
     const majMini = (anime) => {
       if (!variant) return;
-      $("img", mini).src = variant.mockup;
+      $("img", mini).src = variant.mockup.replace("mockups/", "mockups/dos/");
       $("b", mini).textContent = variant.nom;
       $("small", mini).textContent = "Taille " + size;
       $(".ma-prix", mini).textContent = prixAffiche(variant);

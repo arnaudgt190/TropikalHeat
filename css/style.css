@@ -810,8 +810,8 @@ button:focus:not(:focus-visible), .btn:focus:not(:focus-visible), a:focus:not(:f
 }
 @media (min-width: 900px) { #mini-apercu { width: min(480px, calc(100% - 24px)); } }
 #mini-apercu.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-.ma-img { flex: 0 0 auto; width: 60px; height: 64px; border-radius: 10px; overflow: hidden; background: #cfcbc4; }
-.ma-img img { width: 100%; height: 100%; object-fit: cover; object-position: 97% 50%; display: block; }
+.ma-img { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: #cfcbc4; }
+.ma-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ma-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .ma-txt b { font: 600 0.95rem/1.2 var(--label); letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ma-txt small { color: var(--gris); font-size: 0.8rem; }

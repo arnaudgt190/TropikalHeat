@@ -776,3 +776,8 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* Pas de rectangle bleu au toucher sur mobile : l'onde de chaleur suffit (le contour clavier reste) */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, .btn, .swatch, [role="button"], label, input, select, summary { -webkit-tap-highlight-color: transparent; }
+button:focus:not(:focus-visible), .btn:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }

@@ -404,6 +404,9 @@
       else if (!fromCar && car.goTo) car.goTo(pos);
     };
     const variante = (id) => E.variantes.find((x) => x.id === id);
+    /* les photos des autres coloris se chargent en arrière-plan : plus de saut au premier clic */
+    const precharger = () => $$(".car-slide img", car).forEach((im) => { im.loading = "eager"; });
+    if (document.readyState === "complete") setTimeout(precharger, 800); else window.addEventListener("load", () => setTimeout(precharger, 800));
     car.addEventListener("car:change", (e) => {
       const sl = $$(".car-slide", car).filter((x) => !x.hidden)[e.detail];
       if (sl && sl.dataset.id !== variant.id) pick(variante(sl.dataset.id), true);

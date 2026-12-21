@@ -248,7 +248,7 @@ a { color: inherit; }
 .car-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
 .car-track::-webkit-scrollbar { display: none; }
 .car-slide { flex: 0 0 100%; margin: 0; position: relative; scroll-snap-align: start; }
-.car-slide img { width: 100%; height: auto; }
+.car-slide img { width: 100%; height: auto; aspect-ratio: 1800 / 1005; object-fit: cover; background: #0b0b0b; }
 .car-slide figcaption {
   position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px;
   background: rgba(0, 0, 0, 0.82); color: var(--sable);

@@ -764,3 +764,15 @@ body[data-page="legal"] .page-head h1 { max-width: none; font-size: clamp(2.6rem
 .swatch[aria-pressed="true"], #sizes button[aria-pressed="true"], #coloris button[aria-pressed="true"] { animation: fx-pick 0.35s ease; }
 @keyframes fx-pick { 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .fx-glow, .fx-ripple, .fx-spark { display: none; } .btn:active, .swatch:active, button:active { transform: none; } }
+
+/* ---------- Transition entre les pages (Chrome, Edge, Safari récents ; ailleurs : changement normal) ---------- */
+@view-transition { navigation: auto; }
+#header { view-transition-name: entete; }
+.wa-float { view-transition-name: whatsapp; }
+::view-transition-old(root) { animation: th-sortie 0.28s ease-in both; }
+::view-transition-new(root) { animation: th-entree 0.45s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes th-sortie { to { opacity: 0; transform: translateY(-14px); filter: blur(3px); } }
+@keyframes th-entree { from { opacity: 0; transform: translateY(22px); filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

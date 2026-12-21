@@ -1,0 +1,21 @@
+{
+  "name": "Tropikal Heat",
+  "short_name": "Tropikal Heat",
+  "description": "Streetwear né en Guadeloupe · Feel the heat",
+  "lang": "fr",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "/assets/app-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/app-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Boutique", "url": "/karukera.html?source=app", "icons": [{ "src": "/assets/app-icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mon panier", "url": "/panier.html?source=app", "icons": [{ "src": "/assets/app-icon-192.png", "sizes": "192x192" }] }
+  ]
+}

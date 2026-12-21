@@ -1034,6 +1034,11 @@
       if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) { /* rien */ } }
     });
   }
+  /* ---------- Appli installable (PWA) ---------- */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  }
+
   const io = "IntersectionObserver" in window
     ? new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.05, rootMargin: "0px 0px -40px 0px" })
     : null;

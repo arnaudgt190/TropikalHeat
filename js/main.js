@@ -395,13 +395,23 @@
     mini.innerHTML = `<span class="ma-img"><img alt="" width="240" height="240"></span><span class="ma-txt"><b></b><small></small></span><span class="ma-prix"></span>`;
     document.body.appendChild(mini);
     mini.addEventListener("click", () => car.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }));
+    /* les 10 petites images (≈ 8 Ko chacune) sont préchargées : l'image change en même temps que le texte */
+    const dosDe = (v) => v.mockup.replace("mockups/", "mockups/dos/");
+    const dosPrets = {};
+    E.variantes.forEach((v) => { const im = new Image(); im.src = dosDe(v); dosPrets[v.id] = im.decode ? im.decode().catch(() => {}) : Promise.resolve(); });
+    let jetonMini = 0;
     const majMini = (anime) => {
       if (!variant) return;
-      $("img", mini).src = variant.mockup.replace("mockups/", "mockups/dos/");
-      $("b", mini).textContent = variant.nom;
-      $("small", mini).textContent = "Taille " + size;
-      $(".ma-prix", mini).textContent = prixAffiche(variant);
-      if (anime) { mini.classList.remove("ma-pop"); mini.offsetWidth; mini.classList.add("ma-pop"); }
+      const v = variant, t = size, j = ++jetonMini;
+      const appliquer = () => {
+        if (j !== jetonMini) return; /* un autre choix est arrivé entre-temps */
+        $("img", mini).src = dosDe(v);
+        $("b", mini).textContent = v.nom;
+        $("small", mini).textContent = "Taille " + t;
+        $(".ma-prix", mini).textContent = prixAffiche(v);
+        if (anime) { mini.classList.remove("ma-pop"); mini.offsetWidth; mini.classList.add("ma-pop"); }
+      };
+      Promise.race([dosPrets[v.id] || Promise.resolve(), new Promise((r) => setTimeout(r, 600))]).then(appliquer);
     };
     if ("IntersectionObserver" in window) {
       let photoVue = true, achatVu = false;
